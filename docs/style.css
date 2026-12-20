@@ -282,6 +282,27 @@ footer .legalLinks{margin-top:24px;padding-top:16px;flex-wrap:wrap;border-top:1p
 .booking select option{background:#101721;color:white}
 .booking input::placeholder{color:#98a6bb}
 .carPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.carSearch{display:grid;gap:6px;min-width:0}
+.searchField{position:relative;min-width:0}
+.searchField>svg,.clearCar{position:absolute;top:50%;transform:translateY(-50%);pointer-events:none;color:#b1c2d5}
+.searchField>svg:first-child{left:13px}
+.searchField>input+svg{right:13px}
+.searchField>input[aria-expanded=true]+svg{transform:translateY(-50%) rotate(180deg)}
+.searchField input{padding-inline:37px 39px}
+.searchField input:focus{border-color:var(--blue);outline:1px solid var(--blue);outline-offset:0}
+.searchField:focus-within>svg{color:var(--blue)}
+.searchField:has(input:disabled){opacity:.53}
+.clearCar{right:0;width:42px;height:44px;display:grid;place-items:center;pointer-events:auto}
+.clearCar:active{transform:translateY(-50%)}
+.clearCar:hover{color:white}
+.carMenu{position:absolute;z-index:5;inset:calc(100% + 6px) 0 auto;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#4b6176 transparent;padding:4px;background:#111b26;border:1px solid #405165;border-radius:8px;box-shadow:0 12px 30px #0009}
+.carMenu.above{top:auto;bottom:calc(100% + 6px)}
+.carMenu [role=option],.noCar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;min-height:44px;font-size:.95rem;line-height:1.35;border-radius:4px;cursor:pointer}
+.carMenu .current{background:#21374d}
+.carMenu [aria-selected=true],.carMenu .customCar{color:var(--blue)}
+.carMenu .customCar{border-top:1px solid #344353}
+.noCar{color:var(--soft);font-size:.87rem;cursor:default}
+@media(hover:hover){.carMenu [role=option]:hover{background:#2b4662}}
 .formNav{gap:10px;margin-top:6px}
 .formNav .btn{flex:1;min-height:52px;padding-inline:12px}
 .prevStep{gap:3px;min-height:52px}

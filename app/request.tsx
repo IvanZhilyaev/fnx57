@@ -2,6 +2,7 @@ import {useState,useRef,useEffect,type FormEvent} from "react"
 import {ChevronDown,ChevronRight,ChevronLeft,CheckCircle2,CarFront,Pencil} from "lucide-react"
 import {services,vk,phone} from "./content"
 import {cars} from "./cars"
+import {CarSearch} from "./carSearch"
 import type {ShowDoc} from "./documents"
 const other="__other"
 const brands=Object.keys(cars)
@@ -34,6 +35,7 @@ export function Request({selected,close,show}:{selected:number;close:()=>void;sh
   const form=e.currentTarget
   setError("")
   if(step===1){
+   if(!brand||(!manual&&!model)){setError("Выберите вариант из списка или укажите свой автомобиль.");return}
    if((brand===other&&!manualBrand.trim())||(manual&&!manualModel.trim())){setError("Введите марку и модель автомобиля.");return}
    setStep(2);return
   }
@@ -50,9 +52,9 @@ export function Request({selected,close,show}:{selected:number;close:()=>void;sh
   <form key={step} onSubmit={submit} method="dialog" autoComplete="off">
   {step===1?<><Choice label="Услуга" value={service} onChange={setService} placeholder="Выберите услугу" options={["Нужна консультация",...services.map(s=>s.name)]}/>
    <div className="carPair">
-    <Choice label="Марка" value={brand} onChange={s=>{setBrand(s);setModel("");setVersion("");setManualBrand("");setManualModel("");setYear("")}} options={brands} placeholder="Выберите марку" extra="Другая марка"/>
+    <CarSearch label="Марка" value={brand} onChange={(s,typed)=>{setError("");setBrand(s);setModel("");setVersion("");setManualBrand(s===other?typed:"");setManualModel("");setYear("")}} options={brands} extra="Другая марка"/>
     {brand===other?<label>Ваша марка<input required maxLength={50} value={manualBrand} onChange={e=>setManualBrand(e.target.value)} placeholder="Название марки"/></label>:
-     <Choice label="Модель" value={model} onChange={s=>{setModel(s);setVersion("");setManualModel("");setYear("")}} disabled={!brand} options={Object.keys(models)} placeholder="Выберите модель" extra="Другая модель"/>}
+     <CarSearch key={brand} label="Модель" value={model} onChange={(s,typed)=>{setError("");setModel(s);setVersion("");setManualModel(s===other?typed:"");setYear("")}} disabled={!brand} options={Object.keys(models)} extra="Другая модель"/>}
    </div>
    {manual?<label>Ваша модель<input required value={manualModel} maxLength={55} onChange={e=>setManualModel(e.target.value)} placeholder="Название модели"/></label>:
     <Choice label="Поколение" value={version} onChange={s=>{setVersion(s);setYear("")}} options={generations} disabled={!model} placeholder="Выберите поколение" extra="Не знаю или нет в списке — указать год"/>}
