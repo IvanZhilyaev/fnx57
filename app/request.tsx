@@ -25,7 +25,7 @@ export function Request({selected,close,show}:{selected:number;close:()=>void;sh
  const heading=useRef<HTMLHeadingElement>(null)
  const models=cars[brand]??{}, generations=models[model]??[]
  const manual=brand===other||model===other
- const car=[brand===other?manualBrand:brand,manual?manualModel:model,manual||version===other?year+" г.":version].join(" ")
+ const car=[brand===other?manualBrand:brand,manual?manualModel:model].join(" ")+" · "+(manual||version===other?year+" г.":version)
  useEffect(()=>{
   const title=heading.current
   if(title){title.focus({preventScroll:true});title.closest("dialog")?.scrollTo(0,0)}
@@ -57,7 +57,10 @@ export function Request({selected,close,show}:{selected:number;close:()=>void;sh
      <CarSearch key={brand} label="Модель" value={model} onChange={(s,typed)=>{setError("");setModel(s);setVersion("");setManualModel(s===other?typed:"");setYear("")}} disabled={!brand} options={Object.keys(models)} extra="Другая модель"/>}
    </div>
    {manual?<label>Ваша модель<input required value={manualModel} maxLength={55} onChange={e=>setManualModel(e.target.value)} placeholder="Название модели"/></label>:
-    <Choice label="Поколение" value={version} onChange={s=>{setVersion(s);setYear("")}} options={generations} disabled={!model} placeholder="Выберите поколение" extra="Не знаю или нет в списке — указать год"/>}
+    <div className="versionField">
+     <Choice label="Поколение" value={version} onChange={s=>{setVersion(s);setYear("")}} options={generations} disabled={!model} placeholder="Выберите поколение" extra="Указать только год выпуска"/>
+     {model&&version!==other&&<small>Годы выпуска могут отличаться в зависимости от рынка.</small>}
+    </div>}
    {(manual||version===other)&&<Choice label="Год выпуска" value={year} onChange={setYear} options={Array.from({length:currentYear-1899},(_,i)=>String(currentYear-i))} placeholder="Выберите год"/>}
   </>:<>
    <button className="carSummary" onClick={back} type="button" aria-label={"Изменить автомобиль и услугу. "+car}><CarFront/><span><b>{car}</b>{service}</span><Pencil size={17}/></button>

@@ -247,7 +247,7 @@ export default function Home(){
  <div className="actions"><a className="btn" href={route} {...blank}><Navigation size={19}/>Построить маршрут</a><a className="btn outline" href={vk} {...blank}>ВКонтакте</a></div>
  </div><a className="building" href={maps} {...blank}><img src="./30.webp" width={1200} height={600} loading="lazy" alt="Въезд в боксы «Феникса», открыть на Яндекс Картах"/><i className="beam" aria-hidden="true"/></a></section>
  </main>
- <footer><div className="wrap"><Logo/><a href={maps} {...blank}>Фото и цены из Яндекс Карт</a><a href="#home">Наверх</a></div><DocumentLinks show={setDoc}/></footer>
+ <footer><div className="wrap"><Logo/><a href="#home">Наверх</a></div><DocumentLinks show={setDoc}/></footer>
  {mode&&<Modal close={close} key={mode} wide={mode==="gallery"}>
  {mode==="request"&&<Request show={setDoc} selected={index} close={close}/>}
  {mode==="prices"&&<div className="pad"><h2 id="modalName">Прайс-лист</h2><p>Цены ориентировочные и зависят от класса автомобиля и состояния поверхностей.</p>{services.map((item,i)=><button className="line" key={item.name} onClick={()=>open("detail",i)}>{item.name}<span>{item.price}</span><ChevronRight size={17}/></button>)}</div>}

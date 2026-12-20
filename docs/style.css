@@ -220,7 +220,7 @@ select{appearance:none;padding-right:38px;cursor:pointer}
  .contact h2{margin-bottom:25px}.contact>div>a,.contact>div>span{font-size:1.05rem}
  .contact .btn{padding-inline:11px;gap:7px}.building{aspect-ratio:1.58}
  #reviews .row{align-items:flex-start;flex-direction:column;gap:22px}
- footer .wrap{flex-wrap:wrap;gap:18px}footer .wrap>a:nth-child(2){order:3;width:100%}
+ footer .wrap{flex-wrap:wrap;gap:18px}
  .pad{padding:35px 22px 26px}.pad h2{font-size:1.55rem;margin-right:33px}.close{right:10px;top:10px}
  .line{font-size:.89rem}.line span{max-width:106px;flex-shrink:0}
  .caption{font-size:.9rem}.caption strong{font-size:1.05rem}.zoom{height:min(58dvh,calc(92dvh - 180px))}
@@ -282,6 +282,8 @@ footer .legalLinks{margin-top:24px;padding-top:16px;flex-wrap:wrap;border-top:1p
 .booking select option{background:#101721;color:white}
 .booking input::placeholder{color:#98a6bb}
 .carPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.versionField{min-width:0}
+.versionField small{display:block;color:var(--soft);font-size:.83rem;line-height:1.45;margin-top:7px}
 .carSearch{display:grid;gap:6px;min-width:0}
 .searchField{position:relative;min-width:0}
 .searchField>svg,.clearCar{position:absolute;top:50%;transform:translateY(-50%);pointer-events:none;color:#b1c2d5}
