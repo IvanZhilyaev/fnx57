@@ -19,7 +19,7 @@ export const works=[
  {title:"BMW",desc:"Оклейка кузова плёнкой",image:53,s:1},
  {title:"BMW",desc:"Химчистка кожаного салона",image:4,s:2},
  {title:"Toyota",desc:"Фара до и после полировки",image:"headlights.svg",s:8},
- {title:"Mercedes-Benz",desc:"Плёнка на зонах риска и керамика",image:80,s:-1}
+ {title:"LADA Vesta",desc:"Плёнка на зонах риска и керамика",image:80,s:-1}
 ];
 export const reviews=[
  ["Роман","Отличное качество оказываемых услуг."],
