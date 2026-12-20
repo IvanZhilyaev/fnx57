@@ -9,6 +9,9 @@ export function useScrollLight(root:RefObject<HTMLDivElement|null>){
   const media=gsap.matchMedia()
   media.add("(prefers-reduced-motion: no-preference)",()=>{
    const select=gsap.utils.selector(root)
+   // The inline cookie notice can change the positions of all following sections.
+   const resize=new ResizeObserver(()=>ScrollTrigger.refresh())
+   if(root.current)resize.observe(root.current)
    gsap.to(select(".stage"),{scale:1.065,yPercent:5,transformOrigin:"70% 55%",ease:"none",
      scrollTrigger:{trigger:select(".hero")[0],start:"top top",end:"bottom top",scrub:.45}})
    for (const item of select(".section h2,.about h2,.service,.gallery .frame,.building")){
@@ -23,6 +26,7 @@ export function useScrollLight(root:RefObject<HTMLDivElement|null>){
    }
    gsap.fromTo(select(".emblem"),{yPercent:6,scale:.91},{yPercent:-4,scale:1.04,ease:"none",
      scrollTrigger:{trigger:select(".about")[0],start:"top bottom",end:"bottom top",scrub:.5}})
+   return ()=>resize.disconnect()
   },root)
   return ()=>media.revert()
  },{scope:root})

@@ -1,6 +1,7 @@
 import {useState,useRef,useEffect,type FormEvent} from "react"
 import {ChevronDown,ChevronRight,ChevronLeft,CheckCircle2,CarFront,Pencil} from "lucide-react"
-import {services,vk,phone} from "./content"
+import {carClasses,services,vk,phone} from "./content"
+import {estimate} from "./estimate"
 import {cars} from "./cars"
 import {CarSearch} from "./carSearch"
 import type {ShowDoc} from "./documents"
@@ -16,9 +17,11 @@ function Choice({label,value,onChange,options,placeholder,disabled=false,extra}:
   {extra&&<option value={other}>{extra}</option>}
  </select><ChevronDown size={17}/></span></label>
 }
-export function Request({selected,close,show}:{selected:number;close:()=>void;show:ShowDoc}){
+export function Request({selected,category,close,show}:{selected:number;category?:number;close:()=>void;show:ShowDoc}){
  const [step,setStep]=useState(1),[error,setError]=useState("")
  const [service,setService]=useState(services[selected]?.name??"Нужна консультация")
+ const item=services.find(s=>s.name===service)
+ const quote=category!==undefined&&item ? carClasses[category]+" · Демо-расчёт ≈ "+estimate(item,category) : ""
  const [brand,setBrand]=useState(""),[model,setModel]=useState(""),[version,setVersion]=useState("")
  const [manualBrand,setManualBrand]=useState(""),[manualModel,setManualModel]=useState(""),[year,setYear]=useState("")
  const [name,setName]=useState(""),[tel,setTel]=useState("")
@@ -51,6 +54,7 @@ export function Request({selected,close,show}:{selected:number;close:()=>void;sh
   <p className="testNote">Тестовая форма. {step===1?"Все поля обязательны.":"Используйте вымышленные данные. Запись не создаётся."}</p>
   <form key={step} onSubmit={submit} method="dialog" autoComplete="off">
   {step===1?<><Choice label="Услуга" value={service} onChange={setService} placeholder="Выберите услугу" options={["Нужна консультация",...services.map(s=>s.name)]}/>
+   {quote&&<output className="bookingQuote">{quote}</output>}
    <div className="carPair">
     <CarSearch label="Марка" value={brand} onChange={(s,typed)=>{setError("");setBrand(s);setModel("");setVersion("");setManualBrand(s===other?typed:"");setManualModel("");setYear("")}} options={brands} extra="Другая марка"/>
     {brand===other?<label>Ваша марка<input required maxLength={50} value={manualBrand} onChange={e=>setManualBrand(e.target.value)} placeholder="Название марки"/></label>:
@@ -63,7 +67,7 @@ export function Request({selected,close,show}:{selected:number;close:()=>void;sh
     </div>}
    {(manual||version===other)&&<Choice label="Год выпуска" value={year} onChange={setYear} options={Array.from({length:currentYear-1899},(_,i)=>String(currentYear-i))} placeholder="Выберите год"/>}
   </>:<>
-   <button className="carSummary" onClick={back} type="button" aria-label={"Изменить автомобиль и услугу. "+car}><CarFront/><span><b>{car}</b>{service}</span><Pencil size={17}/></button>
+   <button className="carSummary" onClick={back} type="button" aria-label={["Изменить автомобиль и услугу",car,service,quote].filter(Boolean).join(". ")}><CarFront/><span><b>{car}</b>{service}{quote&&<span className="bookingQuote">{quote}</span>}</span><Pencil size={17}/></button>
    <div className="carPair">
     <label>Ваше имя<input name="client" maxLength={70} value={name} onChange={e=>setName(e.target.value)} placeholder="Алексей" required/></label>
     <label>Телефон<input type="tel" inputMode="tel" name="phone" maxLength={22} value={tel} onChange={e=>setTel(e.target.value)} placeholder="+7 900 000-00-00" required/></label>

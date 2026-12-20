@@ -1,6 +1,7 @@
 "use client";
 import {useEffect,useRef,useState, type ReactNode} from "react";
 import {Request} from "./request"
+import {Estimate} from "./estimate"
 import {Notices,DocumentLinks,type DocKey} from "./documents"
 import {useScrollLight} from "./motion"
 import {mountStudio} from "./studio";
@@ -164,6 +165,7 @@ export default function Home(){
  const root=useRef<HTMLDivElement>(null)
  useScrollLight(root)
  const [doc,setDoc]=useState<DocKey|null>(null)
+ const [category,setCategory]=useState<number>()
  const [menu,setMenu]=useState(false),[mode,setMode]=useState(""),[index,setIndex]=useState(-1),[photo,setPhoto]=useState(0)
  const [reducedMotion,setReducedMotion]=useState(true)
  useEffect(()=>{
@@ -181,12 +183,12 @@ export default function Home(){
      const entrance=gsap.timeline({defaults:{duration:.72,ease:"power3.out",clearProps:"transform,opacity,visibility"}})
      entrance.from(".stage",{autoAlpha:.4,duration:1.15},0)
        .from(".lead h1 span span",{yPercent:103,stagger:.09,duration:.85},0)
-       .from(".location,.lead p, .lead .actions, .lead .rating",{y:10,autoAlpha:.15,stagger:.06},.16)
+       .from(".location,.lead p,.lead .rating,.estimate",{y:10,autoAlpha:.15,stagger:.06},.16)
    },hero)
    return ()=>mm.revert()
  },{scope:hero})
  const close=()=>setMode("")
- const open=(m:string,i=-1)=>{setMenu(false);setIndex(i);setMode(m)}
+ const open=(m:string,i=-1,carClass?:number)=>{setMenu(false);setIndex(i);setCategory(carClass);setMode(m)}
  const shift=(d:number)=>setPhoto(p=>(p+d+works.length)%works.length)
  const slide=(n:number)=>{
   const el=gallery.current!,max=el.scrollWidth-el.clientWidth
@@ -213,15 +215,18 @@ export default function Home(){
  </div></header>
  <main id="main">
  <section className="hero" ref={hero}>
+  <div className="heroCover">
   <Studio paused={reducedMotion||!!mode||!!doc}/>
   <div className="wrap lead">
    <a className="location" href="#contacts"><MapPin size={19}/>Орёл, ул. Весёлая, 2Б</a>
    <h1><span><span>Детейлинг</span></span> <span><span>в Орле</span></span></h1>
    <p>Полировка, керамика и защитная плёнка. <br/>Бережный уход за кузовом и салоном.</p>
-   <div className="actions"><button className="btn" onClick={()=>open("request")}><CalendarDays size={20}/>Оставить заявку</button><a className="btn outline" href="#services">Услуги и цены</a></div>
    <Rating/>
   </div>
+  </div>
+  <Estimate book={(i,c)=>open("request",i,c)}/>
  </section>
+ <Notices doc={doc} show={setDoc} close={()=>setDoc(null)}/>
  <section className="section wrap" id="services">
  <div className="row"><h2>Наши услуги</h2><button className="priceLink" onClick={()=>open("prices")}><List size={20}/>Весь прайс</button></div>
  <div className="services">{services.slice(0,6).map((item,i)=><button className="service" key={item.name}
@@ -249,12 +254,11 @@ export default function Home(){
  </main>
  <footer><div className="wrap"><Logo/><a href="#home">Наверх</a></div><DocumentLinks show={setDoc}/></footer>
  {mode&&<Modal close={close} key={mode} wide={mode==="gallery"}>
- {mode==="request"&&<Request show={setDoc} selected={index} close={close}/>}
+ {mode==="request"&&<Request show={setDoc} selected={index} category={category} close={close}/>}
  {mode==="prices"&&<div className="pad"><h2 id="modalName">Прайс-лист</h2><p>Цены ориентировочные и зависят от класса автомобиля и состояния поверхностей.</p>{services.map((item,i)=><button className="line" key={item.name} onClick={()=>open("detail",i)}>{item.name}<span>{item.price}</span><ChevronRight size={17}/></button>)}</div>}
  {mode==="detail"&&<><img className="detailPhoto" src={"./"+s.image+".webp"} alt={s.name} width={680} height={310}/><div className="pad"><h2 id="modalName">{s.name}</h2><strong className="cost">{s.price}</strong><p>{s.desc}</p><button className="btn" onClick={()=>open("request",index)}>Оставить заявку</button><button className="plain" onClick={()=>open("prices")}>Весь прайс</button></div></>}
  {mode==="gallery"&&<><WorkPhoto photo={photo}/><div className="caption"><button className="circle" onClick={()=>shift(-1)} aria-label="Предыдущее фото"><ChevronLeft/></button><div id="modalName" aria-live="polite"><strong>{w.title}</strong>{w.desc}</div><button className="circle" onClick={()=>shift(1)} aria-label="Следующее фото"><ChevronRight/></button></div>
  <div className="workAction"><button className="btn" onClick={()=>open("request",w.s)}><CalendarDays size={18} aria-hidden/>Оставить заявку</button></div></>}
  </Modal>}
- <Notices doc={doc} show={setDoc} close={()=>setDoc(null)}/>
  </div>
 }

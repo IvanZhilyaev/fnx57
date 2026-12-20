@@ -54,7 +54,7 @@ export function Notices({doc,show,close}:{doc:DocKey|null;show:ShowDoc;close:()=
  }
  const choices=<div className="cookieChoices"><button onClick={()=>choose(false)}>Без cookie</button><button onClick={()=>choose(true)}>Запомнить</button></div>
  return <>
-  {visible&&!doc&&<aside className="cookieBar" aria-label="Настройка cookie"><ShieldCheck size={23}/><p>Запомнить, что вы видели это сообщение? Используем один <button className="ink" onClick={()=>show("cookies")}>файл cookie</button>. Без рекламы и аналитики.</p>{choices}</aside>}
+  {visible&&<aside className="wrap cookieBar" aria-label="Настройка cookie"><ShieldCheck size={23}/><p>Запомнить, что вы видели это сообщение? Используем один <button className="ink" onClick={()=>show("cookies")}>файл cookie</button>. Без рекламы и аналитики.</p>{choices}</aside>}
   {doc&&<dialog className="legalDialog" ref={ref} aria-labelledby="docTitle" onCancel={e=>{e.preventDefault();close()}} onClick={e=>{if(e.target===ref.current)close()}}>
    <div className="docTop"><span>Феникс · Орёл</span><button aria-label="Закрыть документ" className="circle" onClick={close}><X size={20}/></button></div>
    <div className="docBody"><h2 id="docTitle">{documents[doc].name}</h2><p className="edition">Тестовая версия · 20 декабря 2026 г.</p>
