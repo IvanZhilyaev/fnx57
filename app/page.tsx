@@ -1,9 +1,12 @@
 "use client";
-import {useEffect,useRef,useState, type FormEvent, type ReactNode} from "react";
+import {useEffect,useRef,useState, type ReactNode} from "react";
+import {Request} from "./request"
+import {Notices,DocumentLinks,type DocKey} from "./documents"
+import {useScrollLight} from "./motion"
 import {mountStudio} from "./studio";
 import {gsap} from "gsap";
 import {useGSAP} from "@gsap/react";
-import {CalendarDays, MapPin, Phone, Menu, X, Star, ChevronLeft, ChevronRight, ChevronDown, List, Clock3, Navigation, CheckCircle2, Maximize2} from "lucide-react";
+import {CalendarDays, MapPin, Phone, Menu, X, Star, ChevronLeft, ChevronRight, ChevronDown, List, Clock3, Navigation, Maximize2} from "lucide-react";
 import {services,works,reviews,maps,vk,phone,route} from "./content";
 
 const nav=[["services","Услуги"],["work","Наши работы"],["about","О центре"],["reviews","Отзывы"],["contacts","Контакты"]];
@@ -42,26 +45,6 @@ function Modal({children,close,wide=false}:{children:ReactNode;close:()=>void;wi
  return <dialog ref={ref} className={wide?"wide":""} onCancel={close} aria-labelledby="modalName" onClick={e=>{if(e.target===ref.current)close()}}>
    <div className="dialogBody"><button className="circle close" aria-label="Закрыть" onClick={close}><X/></button>{children}</div>
  </dialog>
-}
-function Request({selected,close}:{selected:number;close:()=>void}){
- const [done,setDone]=useState(false),[error,setError]=useState("")
- function submit(e:FormEvent<HTMLFormElement>){
-  e.preventDefault()
-  const form=e.currentTarget
-  const name=form.elements.namedItem("client") as HTMLInputElement,tel=form.elements.namedItem("phone") as HTMLInputElement
-  if((name.value.match(/[А-Яа-яЁёA-Za-z]/g)??[]).length<2){setError("Укажите имя, минимум две буквы.");name.focus();return}
-  if(!/^(?:7|8)?[0-9]{10}$/.test(tel.value.replace(/[\s()+-]/g,""))){setError("Проверьте номер. Пример +7 900 000-00-00.");tel.focus();return}
-  form.reset();setDone(true)
- }
- return done?<div className="pad success" role="status"><CheckCircle2 size={54}/><h2 id="modalName">Форма проверена</h2><p>Заявка тестовая. Данные не отправлены и не сохранены. Для записи позвоните в центр или напишите нам в ВК.</p><a className="btn" href={phone}>Позвонить в центр</a><button className="plain" onClick={close}>Закрыть</button></div>:
- <div className="pad"><h2 id="modalName">Оставить заявку</h2><p className="notice">Тестовый режим. Данные остаются в браузере до закрытия формы. Для записи <a href={phone}>позвоните</a> или <a href={vk} {...blank}>напишите в ВК</a>.</p>
- <form onSubmit={submit} method="dialog" autoComplete="off">
- <label>Услуга<span className="select"><select name="service" defaultValue={selected}><option value={-1}>Нужна консультация</option>{services.map((s,i)=><option value={i} key={s.name}>{s.name}</option>)}</select><ChevronDown size={18}/></span></label>
- <label>Ваше имя<input name="client" autoComplete="off" maxLength={70} placeholder="Алексей…" required /></label>
- <label>Телефон<input type="tel" inputMode="tel" name="phone" autoComplete="off" maxLength={22} placeholder="+7 900 000-00-00" required/></label>
- <label>Автомобиль <span className="optional">необязательно</span><input name="car" autoComplete="off" placeholder="Марка и модель…" maxLength={80}/></label>
- <span role="alert">{error}</span><button className="btn" type="submit">Проверить заявку</button>
- </form></div>
 }
 function Studio({paused}:{paused:boolean}){
  const root=useRef<HTMLDivElement>(null)
@@ -143,7 +126,44 @@ function Phoenix({paused}:{paused:boolean}){
  },[])
  return <div ref={wrap} className="phoenix" data-paused={paused} aria-hidden><img src="./favicon.svg" width="215" height="310" alt=""/></div>
 }
+function Testimonials(){
+ const track=useRef<HTMLDivElement>(null)
+ const [index,setIndex]=useState(0)
+ const [visible,setVisible]=useState(3)
+ useEffect(()=>{
+  const el=track.current!
+  const update=()=>{
+   const step=el.children[1].getBoundingClientRect().left-el.children[0].getBoundingClientRect().left
+   if(step<=0)return
+   const count=Math.max(1,Math.round(el.clientWidth/step))
+   setVisible(count);setIndex(Math.max(0,Math.min(reviews.length-count,Math.round(el.scrollLeft/step))))
+  }
+  const obs=new ResizeObserver(update);obs.observe(el);el.addEventListener("scroll",update);update()
+  return ()=>{obs.disconnect();el.removeEventListener("scroll",update)}
+ },[])
+ function move(dir:number){
+  const el=track.current!,last=reviews.length-visible
+  const to=dir>0?(index>=last?0:Math.min(last,index+visible)):(index===0?last:Math.max(0,index-visible))
+  el.scrollTo({left:(el.children[to] as HTMLElement).offsetLeft-(el.children[0] as HTMLElement).offsetLeft})
+ }
+ return <section id="reviews" className="section wrap">
+  <div className="row"><h2>Отзывы клиентов</h2><Rating/></div>
+  <div className="reviewRail" aria-label="Выдержки из отзывов на Яндекс Картах" tabIndex={0} ref={track}>
+   {reviews.map(([name,date,text,service])=><blockquote key={name+date}>
+    <div className="reviewMeta"><Stars/><span>{date}</span></div>
+    <p>«{text}»</p><div className="reviewAuthor"><cite>{name}</cite><span>{service}</span></div>
+   </blockquote>)}
+  </div>
+  <div className="reviewBottom"><a className="textLink" href={maps+"reviews/"} {...blank} aria-label="Все отзывы на Яндекс Картах">Все отзывы<span> на Яндекс Картах</span></a>
+  <div className="arrows"><span className="reviewCount" aria-live="polite">{index+1}{visible>1?"–"+(index+visible):""} / {reviews.length}</span>
+   <button className="circle" aria-label="Предыдущие отзывы" onClick={()=>move(-1)}><ChevronLeft/></button>
+   <button className="circle" aria-label="Следующие отзывы" onClick={()=>move(1)}><ChevronRight/></button></div></div>
+ </section>
+}
 export default function Home(){
+ const root=useRef<HTMLDivElement>(null)
+ useScrollLight(root)
+ const [doc,setDoc]=useState<DocKey|null>(null)
  const [menu,setMenu]=useState(false),[mode,setMode]=useState(""),[index,setIndex]=useState(-1),[photo,setPhoto]=useState(0)
  const [reducedMotion,setReducedMotion]=useState(true)
  useEffect(()=>{
@@ -182,7 +202,7 @@ export default function Home(){
    return ()=>window.removeEventListener("keydown",keys)
  },[mode])
  const s=services[index],w=works[photo]
- return <div id="home" data-still={reducedMotion}>
+ return <div id="home" ref={root} data-still={reducedMotion}>
  <a href="#main" className="skip">Перейти к содержанию</a>
  <header><div className="wrap top">
  <Logo/>
@@ -193,7 +213,7 @@ export default function Home(){
  </div></header>
  <main id="main">
  <section className="hero" ref={hero}>
-  <Studio paused={reducedMotion||!!mode}/>
+  <Studio paused={reducedMotion||!!mode||!!doc}/>
   <div className="wrap lead">
    <a className="location" href="#contacts"><MapPin size={19}/>Орёл, ул. Весёлая, 2Б</a>
    <h1><span><span>Детейлинг</span></span> <span><span>в Орле</span></span></h1>
@@ -213,29 +233,28 @@ export default function Home(){
  }}
  onClick={()=>open("detail",i)}>
  <img loading="lazy" src={"./"+item.image+".webp"} alt="" width={700} height={480}/>
- <span className="label"><strong>{item.name}</strong><span>{item.price}</span></span><span className="circle"><ChevronRight size={19} aria-hidden/></span>
+ <i className="beam" aria-hidden="true"/><span className="label"><strong>{item.name}</strong><span>{item.price}</span></span><span className="circle"><ChevronRight size={19} aria-hidden/></span>
  </button>)}</div>
  <p className="note">Цены ориентировочные. Точную стоимость уточняйте при записи.</p>
  </section>
  <section className="section wrap" id="work">
  <div className="row"><h2>Наши работы</h2><div className="arrows"><button className="circle" aria-label="Предыдущая работа" onClick={()=>slide(-1)}><ChevronLeft/></button><button className="circle" aria-label="Следующая работа" onClick={()=>slide(1)}><ChevronRight/></button></div></div>
  <div className="gallery" ref={gallery}>{works.map((item,i)=><button key={item.image} onClick={()=>{setPhoto(i);open("gallery")}}><span className="frame"><img src={workImage(item.image)} loading="lazy" width={1200} height={1100} alt=""/><Maximize2 size={21} aria-hidden/></span><strong>{item.title}</strong>{item.desc}</button>)}</div></section>
- <section className="about" id="about"><div className="wrap aboutInner"><div><h2>Детейлинг в «Фениксе»</h2><p>Кому-то важно сохранить заводской лак на новом автомобиле. Кто-то хочет убрать следы прошлых моек или вернуть мягкость кожаным сиденьям.</p><p>Приезжайте на Весёлую, 2Б. Покажите мастеру, что вас беспокоит, и вместе подберите уход. В зоне ожидания есть кофе и Wi-Fi.</p><button className="btn" onClick={()=>open("request")}>Оставить заявку</button></div><div className="emblem"><Phoenix paused={reducedMotion||!!mode}/></div></div></section>
- <section className="section wrap" id="reviews"><div className="row"><h2>Отзывы</h2><Rating/></div>
- <div className="reviews">{reviews.map(([name,body])=><blockquote key={name}><Stars/><p>{body}</p><cite>{name}</cite></blockquote>)}</div>
- <a className="textLink" href={maps+"reviews/"} {...blank}>Все отзывы на Яндекс Картах</a></section>
+ <section className="about" id="about"><i className="beam" aria-hidden="true"/><div className="wrap aboutInner"><div><h2>Детейлинг в «Фениксе»</h2><p>Кому-то важно сохранить заводской лак на новом автомобиле. Кто-то хочет убрать следы прошлых моек или вернуть мягкость кожаным сиденьям.</p><p>Приезжайте на Весёлую, 2Б. Покажите мастеру, что вас беспокоит, и вместе подберите уход. В зоне ожидания есть кофе и Wi-Fi.</p><button className="btn" onClick={()=>open("request")}>Оставить заявку</button></div><div className="emblem"><Phoenix paused={reducedMotion||!!mode||!!doc}/></div></div></section>
+ <Testimonials/>
  <section className="section wrap contact" id="contacts"><div><h2>Контакты</h2>
  <a href={maps} {...blank}><MapPin/>Орёл, ул. Весёлая, 2Б</a><span><Clock3/>Ежедневно с 10:00 до 20:00</span><a href={phone}><Phone/>+7 (906) 660-66-65</a>
  <div className="actions"><a className="btn" href={route} {...blank}><Navigation size={19}/>Построить маршрут</a><a className="btn outline" href={vk} {...blank}>ВКонтакте</a></div>
- </div><a className="building" href={maps} {...blank}><img src="./30.webp" width={1200} height={600} loading="lazy" alt="Въезд в боксы «Феникса», открыть на Яндекс Картах"/></a></section>
+ </div><a className="building" href={maps} {...blank}><img src="./30.webp" width={1200} height={600} loading="lazy" alt="Въезд в боксы «Феникса», открыть на Яндекс Картах"/><i className="beam" aria-hidden="true"/></a></section>
  </main>
- <footer><div className="wrap"><Logo/><a href={maps} {...blank}>Фото и цены из Яндекс Карт</a><a href="#home">Наверх</a></div></footer>
+ <footer><div className="wrap"><Logo/><a href={maps} {...blank}>Фото и цены из Яндекс Карт</a><a href="#home">Наверх</a></div><DocumentLinks show={setDoc}/></footer>
  {mode&&<Modal close={close} key={mode} wide={mode==="gallery"}>
- {mode==="request"&&<Request selected={index} close={close}/>}
+ {mode==="request"&&<Request show={setDoc} selected={index} close={close}/>}
  {mode==="prices"&&<div className="pad"><h2 id="modalName">Прайс-лист</h2><p>Цены ориентировочные и зависят от класса автомобиля и состояния поверхностей.</p>{services.map((item,i)=><button className="line" key={item.name} onClick={()=>open("detail",i)}>{item.name}<span>{item.price}</span><ChevronRight size={17}/></button>)}</div>}
  {mode==="detail"&&<><img className="detailPhoto" src={"./"+s.image+".webp"} alt={s.name} width={680} height={310}/><div className="pad"><h2 id="modalName">{s.name}</h2><strong className="cost">{s.price}</strong><p>{s.desc}</p><button className="btn" onClick={()=>open("request",index)}>Оставить заявку</button><button className="plain" onClick={()=>open("prices")}>Весь прайс</button></div></>}
  {mode==="gallery"&&<><WorkPhoto photo={photo}/><div className="caption"><button className="circle" onClick={()=>shift(-1)} aria-label="Предыдущее фото"><ChevronLeft/></button><div id="modalName" aria-live="polite"><strong>{w.title}</strong>{w.desc}</div><button className="circle" onClick={()=>shift(1)} aria-label="Следующее фото"><ChevronRight/></button></div>
  <div className="workAction"><button className="btn" onClick={()=>open("request",w.s)}><CalendarDays size={18} aria-hidden/>Оставить заявку</button></div></>}
  </Modal>}
+ <Notices doc={doc} show={setDoc} close={()=>setDoc(null)}/>
  </div>
 }

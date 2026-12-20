@@ -1,0 +1,57 @@
+// Модели перечислены отдельно для каждой марки. Индексы кузовов и поколения идут от новых к старым.
+const catalog:Record<string,string>={
+ "Audi":"A3:8Y,8V,8P,8L|A4:B9,B8,B7,B6,B5|A5:B10,F5,8T|A6:C9,C8,C7,C6,C5,C4|A7:C8,C7|A8:D5,D4,D3,D2|Q3:F3,8U|Q5:III,II,I|Q7:4M,4L|Q8:I|TT:8S,8J,8N|e-tron:GE",
+ "BMW":"1 серия:F70,F40,F20 / F21,E81 / E87|2 серия:G42,F22 / F23|3 серия:G20 / G21,F30 / F31,E90 / E91,E46,E36,E30|4 серия:G22 / G23,F32 / F33|5 серия:G60 / G61,G30 / G31,F10 / F11,E60 / E61,E39,E34|6 серия:G32,F12 / F13,E63 / E64|7 серия:G70,G11 / G12,F01 / F02,E65 / E66,E38|8 серия:G14 / G15 / G16,E31|M2:G87,F87|M3:G80 / G81,F80,E90 / E92,E46|M4:G82 / G83,F82 / F83|M5:G90,F90,F10,E60,E39|X1:U11,F48,E84|X2:U10,F39|X3:G45,G01,F25,E83|X3 M:F97|X4:G02,F26|X4 M:F98|X5:G05,F15,E70,E53|X5 M:F95,F85,E70|X6:G06,F16,E71|X6 M:F96 рестайлинг (с 2023),F96 (2019–2023),F86,E71 (2009–2014)|X7:G07|XM:G09|iX:I20|Z4:G29,E89,E85",
+ "Changan":"Alsvin:III|CS35 Plus:I|CS55 Plus:II,I|CS75 Plus:IV,III,II,I|UNI-K:I|UNI-V:I|UNI-T:I|Lamore:I",
+ "Chery":"Amulet:I|Arrizo 8:I|Tiggo:T11|Tiggo 4:I|Tiggo 4 Pro:I|Tiggo 7:II,I|Tiggo 7 Pro:I|Tiggo 7 Pro Max:I|Tiggo 8:I|Tiggo 8 Pro:I|Tiggo 8 Pro Max:I|Tiggo 9:I",
+ "Chevrolet":"Aveo:T300,T250,T200|Cruze:II,I|Lacetti:J200|Niva:I рестайлинг,I|Cobalt:II|Tahoe:V,IV,III,II|Captiva:II,I|Orlando:II,I|Camaro:VI,V,IV",
+ "Citroën":"C3:III,II,I|C4:III,II,I|C5:II,I|C4 Picasso:II,I|Berlingo:III,II,I",
+ "Daewoo":"Matiz:M150,M100|Nexia:N150,N100|Gentra:II,I|Lanos:I",
+ "Datsun":"on-DO:I|mi-DO:I",
+ "EXEED":"LX:I|TXL:I|VX:I|RX:I",
+ "Ford":"Focus:IV,III,II,I|Fiesta:VII,VI,V,IV|Fusion:Европа,США II,США I|Mondeo:V,IV,III,II|Kuga:III,II,I|Explorer:VI,V,IV,III|EcoSport:II,I|Transit:VIII,VII,VI|Mustang:VII,VI,V",
+ "GAC":"GS3:II,I|GS8:II,I|M8:II,I|Empow:I",
+ "Geely":"Atlas:II,I|Atlas Pro:I|Coolray:II,I|Emgrand:IV,III,II,I|Monjaro:I|Tugella:I|Okavango:I|EX5:I",
+ "Genesis":"G70:I|G80:II,I|G90:II,I|GV70:I|GV80:I",
+ "Haval":"Jolion:I рестайлинг,I|F7:II,I|F7x:II,I|H6:III,II,I|H9:II,I|Dargo:I|M6:I|H3:I",
+ "Honda":"Accord:XI,X,IX,VIII,VII,VI|Civic:XI,X,IX,VIII,VII,VI|CR-V:VI,V,IV,III,II,I|Fit:IV,III,II,I|Freed:III,II,I|HR-V:III,II,I|Odyssey:V,IV,III|Pilot:IV,III,II,I|Stepwgn:VI,V,IV,III|Vezel:II,I",
+ "Hyundai":"Solaris:II (2017–2022),I (2010–2017)|Creta:II,I|Accent:VI,V,IV,III,II|Elantra:VII,VI,V,IV,III|Getz:I|Sonata:VIII,VII,VI,V,IV|Tucson:IV,III,II,I|Santa Fe:V,IV,III,II,I|Palisade:II,I|i30:III,II,I|ix35:I|Staria:I",
+ "Infiniti":"FX:II,I|Q50:I|QX50:II,I|QX56:II,I|QX60:II,I|QX70:I|QX80:II,I",
+ "JAC":"J7:I|JS4:I|S3:I|T6:I|T8:I|T9:I",
+ "Jaguar":"XE:X760|XF:X260,X250|XJ:X351,X350|F-Pace:I|F-Type:I",
+ "Jaecoo":"J7:I|J8:I",
+ "Jetour":"Dashing:I|T2:I|X70:II,I|X90 Plus:I",
+ "Kia":"Rio:IV (2017–2022),III (2011–2017),II,I|Rio X-Line:IV|K5:DL3,JF,TF|Optima:IV,III,II|Cerato:IV,III,II,I|Ceed:III,II,I|Sportage:V,IV,III,II,I|Sorento:IV,III,II,I|Soul:III,II,I|Seltos:II,I|Picanto:III,II,I|Stinger:I|Carnival:IV,III,II,I|Mohave:I",
+ "LADA":"Vesta:I рестайлинг (NG),I (2015–2023)|Vesta SW Cross:I рестайлинг (NG),I|Granta:I рестайлинг (с 2018),I (2011–2018)|Kalina:II,I|Priora:I рестайлинг,I|Largus:I рестайлинг,I|Niva Legend:21214,21213,2121|Niva Travel:I рестайлинг,I|4x4:21214,21213,2121|XRAY:I|Iskra:I|Aura:I|Samara:II,I|ВАЗ-2107:2107|ВАЗ-2110:2110|ВАЗ-2112:2112|ВАЗ-2114:2114",
+ "Land Rover":"Range Rover:L460,L405,L322,P38A|Range Rover Sport:L461,L494,L320|Range Rover Evoque:L551,L538|Range Rover Velar:L560|Discovery:V,IV,III,II,I|Discovery Sport:L550|Defender:L663,I|Freelander:II,I",
+ "Lexus":"ES:VII,VI,V,IV|GS:IV,III,II|IS:III,II,I|LS:V,IV,III|GX:550,460,470|LX:IV,III,II,I|NX:II,I|RX:V,IV,III,II,I|UX:I",
+ "Li Auto":"L6:I|L7:I|L8:I|L9:I|ONE:I|MEGA:I",
+ "Mazda":"3:BP,BN / BM,BL,BK|6:GJ,GH,GG / GY|CX-3:I|CX-5:III,II (KF),I (KE)|CX-7:I|CX-9:II,I|CX-30:I|CX-60:I|Demio:IV,III,II,I|MX-5:ND,NC,NB,NA",
+ "Mercedes-Benz":"A-Класс:W177,W176,W169,W168|B-Класс:W247,W246,W245|C-Класс:W206,W205,W204,W203,W202|E-Класс:W214,W213,W212,W211,W210,W124|S-Класс:W223,W222,W221,W220,W140|CLA:C118,C117|CLS:C257,C218,C219|G-Класс:W465,W463 II (с 2018),W463,W460|GL:X166,X164|GLA:H247,X156|GLB:X247|GLC:X254,X253|GLE:V167,W166|GLK:X204|GLS:X167,X166|M-Класс:W166,W164,W163|V-Класс:W447,W638|Vito:W447,W639,W638|Sprinter:III,II,I",
+ "Mitsubishi":"Lancer:X,IX,VIII,VII|Outlander:IV,III,II (XL),I|Pajero:IV,III,II,I|Pajero Sport:III,II,I|ASX:II,I|Galant:IX,VIII,VII|Eclipse Cross:I|L200:VI,V,IV,III",
+ "Nissan":"Almera:G15,N16,N15|Almera Classic:B10|Juke:F16,F15|Qashqai:J12,J11,J10|X-Trail:T33,T32,T31,T30|Teana:L33,J32,J31|Murano:Z53,Z52,Z51,Z50|Terrano:III,II,I|Patrol:Y63,Y62,Y61,Y60|Tiida:II,I|Note:III,II,I|Leaf:ZE1,ZE0|Serena:VI,V,IV,III",
+ "OMODA":"C5:I|C7:I|S5:I",
+ "Opel":"Astra:L,K,J,H,G,F|Corsa:F,E,D,C,B|Insignia:B,A|Meriva:B,A|Mokka:II,I|Vectra:C,B,A|Zafira:C,B,A|Antara:I",
+ "Peugeot":"206:I|207:I|208:II,I|307:I|308:III,II,I|408:II,I|508:II,I|2008:II,I|3008:III,II,I|5008:III,II,I|Partner:III,II,I",
+ "Porsche":"911:992,991,997,996,993|Cayenne:III (E3),II (E2),I (E1)|Macan:II,I|Panamera:III,II,I|Taycan:I|718:982",
+ "Renault":"Logan:III,II,I|Sandero:III,II,I|Duster:III,II,I|Kaptur:I|Arkana:I|Koleos:II,I|Megane:IV,III,II,I|Fluence:I|Scenic:IV,III,II,I|Symbol:III,II,I",
+ "Škoda":"Octavia:IV (A8),III (A7),II (A5),I (Tour)|Rapid:II,I|Fabia:IV,III,II,I|Superb:IV,III,II,I|Yeti:I|Kodiaq:II,I|Karoq:I",
+ "Solaris":"HS:I|HC:I|KRX:I|KRS:I",
+ "Subaru":"Forester:VI,V,IV,III,II,I|Impreza:VI,V,IV,III,II,I|Legacy:VII,VI,V,IV,III|Outback:VI,V,IV,III,II,I|XV:II,I|WRX:II,I",
+ "Suzuki":"Swift:VI,V,IV,III|Grand Vitara:III,II,I|Vitara:IV,III,II,I|SX4:II,I|Jimny:IV,III,II,I",
+ "Tank":"300:I|400:I|500:I|700:I",
+ "Tesla":"Model 3:Highland,I|Model Y:Juniper,I|Model S:I|Model X:I",
+ "Toyota":"Camry:XV80 (с 2023),XV70 (2017–2024),XV50 / XV55,XV40,XV30,XV20|Corolla:E210,E170 / E180,E150,E120,E110|RAV4:VI (XA60),V (XA50),IV (XA40),III (XA30),II (XA20),I (XA10)|Land Cruiser:300,200,100 / 105,80,70|Land Cruiser Prado:250,150,120,90,70|Highlander:IV,III,II,I|C-HR:II,I|Hilux:VIII,VII,VI|Mark II:X110,X100,X90,X80|Prius:V,IV,III,II,I|Vitz:III,II,I|Yaris:IV,III,II,I|Avensis:III,II,I|Crown:XVI,XV,XIV,XIII,XII|Alphard:IV,III,II,I|Fortuner:II,I|Venza:II,I",
+ "Volkswagen":"Polo:VI,V,IV,III|Passat:B9,B8,B7,B6,B5|Golf:VIII,VII,VI,V,IV,III|Tiguan:III,II,I|Touareg:III,II,I|Jetta:VII,VI,V,IV|Taos:I|Teramont:I|Arteon:I|Amarok:II,I|Caddy:V,IV,III,II|Transporter:T7,T6,T5,T4|Multivan:T7,T6,T5,T4",
+ "Volvo":"S40:II,I|S60:III,II,I|S80:II,I|S90:II,I|XC40:I|XC60:II,I|XC70:II,I|XC90:II,I|V60:II,I|V90:II,I",
+ "Zeekr":"001:I рестайлинг,I|007:I|009:I|X:I|7X:I",
+ "ГАЗ":"Волга:31105,3110,31029,3102,24|Газель:NN,Next,Бизнес|Соболь:NN,Бизнес",
+ "Москвич":"3:I|3е:I|6:I|8:I|2141:I",
+ "УАЗ":"Патриот:I рестайлинг,I|Хантер:3151|Пикап:I|Профи:I|Буханка:452"
+}
+export const cars:Record<string,Record<string,string[]>>=Object.fromEntries(
+ Object.entries(catalog).map(([brand,list])=>[brand,Object.fromEntries(list.split("|").map(entry=>{
+  const [model,versions]=entry.split(":")
+  return [model,versions.split(",")]
+ }))])
+)

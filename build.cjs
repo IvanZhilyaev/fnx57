@@ -26,6 +26,7 @@ const client = build("browser", `
   hydrateRoot(document.getElementById("root"),<Home/>);
 `);
 const version = require("node:crypto").createHash("sha256").update(client).digest("hex").slice(0,12);
+const styleVersion = require("node:crypto").createHash("sha256").update(fs.readFileSync(path.join(root,"app/globals.css"))).digest("hex").slice(0,12);
 const html = `<!doctype html><html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${metadata.title}</title>
@@ -38,7 +39,7 @@ const html = `<!doctype html><html lang="ru"><head>
 <link rel="icon" href="./favicon.svg">
 <link rel="preload" href="./golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin="anonymous">
 <link rel="preload" href="./manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=${styleVersion}">
 <script defer src="./app.js?v=${version}"></script>
 </head><body><div id="root">${markup}</div></body></html>`;
 if(!html.includes("Оставить заявку")) throw Error("Unexpected output");
