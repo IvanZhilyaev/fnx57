@@ -25,6 +25,7 @@ const client = build("browser", `
   import {hydrateRoot} from "react-dom/client";
   hydrateRoot(document.getElementById("root"),<Home/>);
 `);
+const version = require("node:crypto").createHash("sha256").update(client).digest("hex").slice(0,12);
 const html = `<!doctype html><html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${metadata.title}</title>
@@ -38,7 +39,7 @@ const html = `<!doctype html><html lang="ru"><head>
 <link rel="preload" href="./golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin="anonymous">
 <link rel="preload" href="./manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin="anonymous">
 <link rel="stylesheet" href="./style.css">
-<script defer src="./app.js"></script>
+<script defer src="./app.js?v=${version}"></script>
 </head><body><div id="root">${markup}</div></body></html>`;
 if(!html.includes("Оставить заявку")) throw Error("Unexpected output");
 fs.mkdirSync(out,{recursive:true});
@@ -46,7 +47,7 @@ buildSync({entryPoints:[path.join(root,"scripts/phoenix.mjs")], bundle:true, min
 fs.copyFileSync(path.join(root,"app/globals.css"),path.join(out,"style.css"));
 fs.writeFileSync(path.join(out,"app.js"),client);
 fs.writeFileSync(path.join(out,"index.html"),html);
-for (const [,file] of html.matchAll(/(?:src|href)="\.\/([^"]+)"/g)) fs.accessSync(path.join(out,file));
+for (const [,file] of html.matchAll(/(?:src|href)="\.\/([^"]+)"/g)) fs.accessSync(path.join(out,file.split("?")[0]));
 for (const [,file] of fs.readFileSync(path.join(out,"style.css"),"utf8").matchAll(/url\(\.\/([^)]+)\)/g)) fs.accessSync(path.join(out,file));
 if (/(?:src|href)="\//.test(html)) throw Error("Use relative URLs for GitHub Pages");
 console.log("Ready:",fs.readdirSync(out).length,"files");
