@@ -47,8 +47,8 @@ import catalog from "./albums.json"
 type Photo={image:string;thumb:string;desc:string;service?:string}
 type Album={id:string;title:string;service?:string;photos:Photo[]}
 export const albums:Album[]=catalog
-const refreshedCovers=new Set(["wash","equipment","glass","lights"])
-export const cover=(id:string)=>"./covers/"+id+".webp"+(refreshedCovers.has(id)?"?v=2":"")
+const coverVersions:Record<string,number>={wash:2,equipment:3,glass:2,lights:3}
+export const cover=(id:string)=>"./covers/"+id+".webp"+(coverVersions[id]?"?v="+coverVersions[id]:"")
 export const reviews=[
  ["Алексей П.","3 декабря 2026","…ребята грамотно проконсультировали, работу выполнили на высшем уровне…","Оклейка кузова"],
  ["Вита Ивенкова","10 ноября 2026","Обратилась в данное место по рекомендации, затонировали заднюю полусферу, всё очень понравилось.","Тонировка"],
