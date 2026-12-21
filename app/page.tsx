@@ -229,7 +229,7 @@ export default function Home(){
  <section className="section wrap contact" id="contacts"><div><h2>Контакты</h2>
  <a href={maps} {...blank}><MapPin/>Орёл, ул. Весёлая, 2Б</a><span><Clock3/>Ежедневно с 10:00 до 20:00</span><a href={phone}><Phone/>+7 (906) 660-66-65</a>
  <div className="actions"><a className="btn" href={route} {...blank}><Navigation size={19}/>Построить маршрут</a><a className="btn outline" href={vk} {...blank}>ВКонтакте</a></div>
- </div><a className="building" href={maps} {...blank}><img src="./30.webp" width={1200} height={600} loading="lazy" alt="Въезд в боксы «Феникса», открыть на Яндекс Картах"/><i className="beam" aria-hidden="true"/></a></section>
+ </div><a className="building" href={maps} {...blank}><img src="./centre-sunset.webp" width={1672} height={941} loading="lazy" alt="Фасад «Феникса» на Весёлой, 2Б на закате. Открыть на Яндекс Картах"/><i className="beam" aria-hidden="true"/></a></section>
  </main>
  <footer><div className="wrap"><Logo/><a href="#home">Наверх</a></div><div className="wrap identity"><strong>{business.name}</strong><span>ИНН {business.inn}</span><span>ОГРНИП {business.ogrnip}</span></div><DocumentLinks show={setDoc}/></footer>
  {mode&&<Modal close={close} key={mode+index} wide={mode==="gallery"}>
