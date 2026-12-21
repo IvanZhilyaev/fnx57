@@ -2,9 +2,8 @@ import {useState,useRef,useEffect} from "react"
 import {ChevronLeft,ChevronRight,ArrowUpRight,Images,Gift,Star} from "lucide-react"
 import {gsap} from "gsap"
 import {useGSAP} from "@gsap/react"
-import {albums,serviceIndex,services,estimate,carClasses,classDetails,related,type Service} from "./content"
+import {cover,albums,serviceIndex,services,estimate,carClasses,classDetails,related,type Service} from "./content"
 
-const imagePath=(image:string|number)=>"./"+(typeof image==="number"?image+".webp":image)
 const countPhotos=(n:number)=>n+" фото"
 
 export function Projects({choose}:{choose:(i:number)=>void}){
@@ -20,8 +19,8 @@ export function Projects({choose}:{choose:(i:number)=>void}){
   <div className="row"><h2>Наши работы</h2>
    <div className="arrows">{[-1,1].map(d=><button key={d} className="circle" aria-label={d<0?"Предыдущая категория":"Следующая категория"} onClick={()=>slide(d)}>{d<0?<ChevronLeft/>:<ChevronRight/>}</button>)}</div>
   </div>
-  <div className="gallery" ref={strip}>{albums.map(({photos,title},i)=><button key={title} aria-haspopup="dialog" onClick={()=>choose(i)}>
-   <span className="frame"><img src={imagePath(photos[0].image)} loading="lazy" width={720} height={660} alt=""/><Images size={23} aria-hidden="true"/></span>
+  <div className="gallery" ref={strip}>{albums.map(({id,photos,title},i)=><button key={title} aria-haspopup="dialog" onClick={()=>choose(i)}>
+   <span className="frame"><img src={cover("album-"+id)} draggable={false} loading="lazy" width={720} height={660} alt=""/><Images size={23} aria-hidden="true"/></span>
    <strong>{title}</strong>{countPhotos(photos.length)}
   </button>)}</div>
  </section>
@@ -33,6 +32,23 @@ export function AlbumView({album,book}:{album:number;book:(i:number)=>void}){
  const current=photos[photo]
  const start=useRef<[number,number]|null>(null)
  const panel=useRef<HTMLDivElement>(null)
+ const strip=useRef<HTMLDivElement>(null)
+ useEffect(()=>{
+  const el=strip.current
+  if(!el)return
+  const center=()=>{
+   const thumb=el.children[photo] as HTMLElement
+   el.scrollTo({left:thumb.offsetLeft+(thumb.clientWidth-el.clientWidth)/2})
+  }
+  center()
+  const resize=new ResizeObserver(center)
+  resize.observe(el)
+  return ()=>resize.disconnect()
+ },[photo])
+ useEffect(()=>{
+  const next=new Image()
+  next.src="./"+photos[(photo+1)%photos.length].image
+ },[photo,photos])
  const shift=(d:number)=>select(n=>(n+d+photos.length)%photos.length)
  useEffect(()=>{
   function keys(e:KeyboardEvent){
@@ -61,7 +77,7 @@ export function AlbumView({album,book}:{album:number;book:(i:number)=>void}){
     const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y
     if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)shift(dx<0?1:-1)
    }}>
-   <img key={photo} className="zoom" width={1260} height={920} src={imagePath(current.image)} alt={current.desc}/>
+   <img key={photo} className="zoom" width={1260} height={920} draggable={false} src={"./"+current.image} alt={current.desc}/>
   </div>
   <div className="caption">
    <button className="circle" onClick={()=>shift(-1)} aria-label="Предыдущее фото"><ChevronLeft/></button>
@@ -69,7 +85,7 @@ export function AlbumView({album,book}:{album:number;book:(i:number)=>void}){
    <button className="circle" onClick={()=>shift(1)} aria-label="Следующее фото"><ChevronRight/></button>
   </div>
   <div className="albumBottom">
-   <div className="thumbs">{photos.map(({image,desc},i)=><button aria-pressed={i===photo} key={image} aria-label={"Фото "+(i+1)+". "+desc} onClick={()=>select(i)}><img alt="" src={imagePath(image)}/></button>)}</div>
+   <div className="thumbs" ref={strip}>{photos.map(({image,desc,thumb},i)=><button aria-pressed={i===photo} key={image} aria-label={"Фото "+(i+1)+". "+desc} onClick={()=>select(i)}><img draggable={false} alt="" loading="lazy" src={"./"+thumb}/></button>)}</div>
    <button className="btn" onClick={()=>book(serviceIndex(current.service??service??""))}>Оставить заявку<ArrowUpRight size={18}/></button>
   </div>
  </div>

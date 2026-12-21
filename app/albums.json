@@ -1,0 +1,255 @@
+[
+  {
+    "title": "Оклейка плёнкой",
+    "service": "film",
+    "photos": [
+      {
+        "image": "8.webp",
+        "desc": "Защитная плёнка на передней части кузова",
+        "thumb": "thumbs/8.webp"
+      },
+      {
+        "image": "53.webp",
+        "desc": "BMW · Оклейка капота",
+        "thumb": "thumbs/53.webp"
+      },
+      {
+        "image": "13.webp",
+        "desc": "Оформление кромки плёнки",
+        "thumb": "thumbs/13.webp"
+      },
+      {
+        "image": "51.webp",
+        "desc": "Haval · Подгонка плёнки по краю капота",
+        "thumb": "thumbs/51.webp"
+      },
+      {
+        "image": "80.webp",
+        "desc": "LADA Vesta · Защита зон риска и керамика",
+        "thumb": "thumbs/80.webp"
+      },
+      {
+        "image": "17.webp",
+        "desc": "Mercedes-Benz · Раскладка плёнки на капоте",
+        "thumb": "thumbs/17.webp"
+      },
+      {
+        "image": "18.webp",
+        "desc": "Оклейка переднего крыла",
+        "thumb": "thumbs/18.webp"
+      },
+      {
+        "image": "photos/40.webp",
+        "desc": "Защита переднего бампера",
+        "thumb": "thumbs/40.webp"
+      },
+      {
+        "image": "52.webp",
+        "desc": "Плёнка под боковым зеркалом",
+        "thumb": "thumbs/52.webp"
+      },
+      {
+        "image": "photos/54.webp",
+        "desc": "Работа с окантовкой бокового стекла",
+        "service": "chrome",
+        "thumb": "thumbs/54.webp"
+      },
+      {
+        "image": "photos/39.webp",
+        "desc": "Оклейка задней двери багажника",
+        "thumb": "thumbs/39.webp"
+      },
+      {
+        "image": "62.webp",
+        "desc": "Подгонка плёнки вдоль двери",
+        "thumb": "thumbs/62.webp"
+      }
+    ],
+    "id": "film"
+  },
+  {
+    "title": "Полировка",
+    "service": "polish",
+    "photos": [
+      {
+        "image": "24.webp",
+        "desc": "Обработка кузова полировальной машинкой",
+        "thumb": "thumbs/24.webp"
+      },
+      {
+        "image": "47.webp",
+        "desc": "Полировка вдоль кромки детали",
+        "thumb": "thumbs/47.webp"
+      },
+      {
+        "image": "headlights.svg",
+        "desc": "Toyota · Фара до и после полировки",
+        "service": "lights",
+        "thumb": "thumbs/headlights.webp"
+      },
+      {
+        "image": "46.webp",
+        "desc": "Машинная полировка капота",
+        "thumb": "thumbs/46.webp"
+      },
+      {
+        "image": "photos/48.webp",
+        "desc": "Полировка двери с защитой окантовки",
+        "thumb": "thumbs/48.webp"
+      },
+      {
+        "image": "photos/44.webp",
+        "desc": "Обработка заднего крыла",
+        "thumb": "thumbs/44.webp"
+      },
+      {
+        "image": "photos/50.webp",
+        "desc": "Подготовка к полировке двери",
+        "thumb": "thumbs/50.webp"
+      }
+    ],
+    "id": "polish"
+  },
+  {
+    "title": "Уход за салоном",
+    "service": "interior",
+    "photos": [
+      {
+        "image": "4.webp",
+        "desc": "BMW · Салон до и после химчистки",
+        "thumb": "thumbs/4.webp"
+      },
+      {
+        "image": "27.webp",
+        "desc": "Очистка обивки спортивного сиденья",
+        "thumb": "thumbs/27.webp"
+      },
+      {
+        "image": "26.webp",
+        "desc": "Уход за центральной консолью",
+        "thumb": "thumbs/26.webp"
+      },
+      {
+        "image": "6.webp",
+        "desc": "BMW · Кожаные сиденья после ухода",
+        "thumb": "thumbs/6.webp"
+      },
+      {
+        "image": "photos/12.webp",
+        "desc": "Очистка светлой обивки щёткой",
+        "thumb": "thumbs/12.webp"
+      },
+      {
+        "image": "14.webp",
+        "desc": "Уход за деталями салона",
+        "thumb": "thumbs/14.webp"
+      },
+      {
+        "image": "photos/63.webp",
+        "desc": "Озонация салона",
+        "service": "ozone",
+        "thumb": "thumbs/63.webp"
+      },
+      {
+        "image": "photos/60.webp",
+        "desc": "Сиденье после обработки",
+        "thumb": "thumbs/60.webp"
+      }
+    ],
+    "id": "interior"
+  },
+  {
+    "title": "Шумоизоляция",
+    "service": "sound",
+    "photos": [
+      {
+        "image": "19.webp",
+        "desc": "Шумоизоляция двери под обшивкой",
+        "thumb": "thumbs/19.webp"
+      },
+      {
+        "image": "41.webp",
+        "desc": "Внутренняя поверхность двери",
+        "thumb": "thumbs/41.webp"
+      },
+      {
+        "image": "28.webp",
+        "desc": "Обработка дверной панели и обшивки",
+        "thumb": "thumbs/28.webp"
+      },
+      {
+        "image": "43.webp",
+        "desc": "Монтаж изоляции на дверь",
+        "thumb": "thumbs/43.webp"
+      },
+      {
+        "image": "photos/45.webp",
+        "desc": "Изоляция пола и задней части салона",
+        "thumb": "thumbs/45.webp"
+      },
+      {
+        "image": "photos/78.webp",
+        "desc": "Виброизоляция внутренней панели двери",
+        "thumb": "thumbs/78.webp"
+      }
+    ],
+    "id": "sound"
+  },
+  {
+    "title": "Уход за кузовом",
+    "photos": [
+      {
+        "image": "bmw-x6m.webp",
+        "desc": "BMW X6 M · Матовый кузов",
+        "thumb": "thumbs/bmw-x6m.webp"
+      },
+      {
+        "image": "15.webp",
+        "desc": "Mercedes-Benz G-Класс · Кузов после ухода",
+        "thumb": "thumbs/15.webp"
+      },
+      {
+        "image": "49.webp",
+        "desc": "Нанесение защитного состава",
+        "service": "ceramic",
+        "thumb": "thumbs/49.webp"
+      },
+      {
+        "image": "79.webp",
+        "desc": "Mercedes-Benz · Блеск чёрного лака",
+        "thumb": "thumbs/79.webp"
+      },
+      {
+        "image": "photos/ramFront.webp",
+        "desc": "RAM TRX · Кузов после ухода",
+        "thumb": "thumbs/ramFront.webp"
+      },
+      {
+        "image": "photos/ramBack.webp",
+        "desc": "RAM TRX · Заднее крыло и борт",
+        "thumb": "thumbs/ramBack.webp"
+      },
+      {
+        "image": "photos/9.webp",
+        "desc": "Audi · Моторный отсек",
+        "thumb": "thumbs/9.webp"
+      },
+      {
+        "image": "7.webp",
+        "desc": "Mercedes-Benz G-Класс · Переднее крыло",
+        "thumb": "thumbs/7.webp"
+      },
+      {
+        "image": "photos/5.webp",
+        "desc": "BMW · Белый глянец",
+        "thumb": "thumbs/5.webp"
+      },
+      {
+        "image": "photos/81.webp",
+        "desc": "Кузов после ухода в центре",
+        "thumb": "thumbs/81.webp"
+      }
+    ],
+    "id": "body"
+  }
+]

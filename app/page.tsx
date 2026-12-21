@@ -10,7 +10,7 @@ import {mountStudio} from "./studio";
 import {gsap} from "gsap";
 import {useGSAP} from "@gsap/react";
 import {MapPin, Phone, Menu, X, Star, ChevronLeft, ChevronRight, ChevronDown, List, Clock3, Navigation} from "lucide-react";
-import {services,estimate,reviews,maps,vk,phone,route} from "./content";
+import {cover,services,estimate,reviews,maps,vk,phone,route} from "./content";
 
 const nav=[["services","Услуги"],["work","Наши работы"],["offers","Акции"],["about","О центре"],["reviews","Отзывы"],["contacts","Контакты"]];
 const blank={target:"_blank",rel:"noopener noreferrer"};
@@ -217,7 +217,7 @@ export default function Home(){
   el.style.setProperty("--sy",((event.clientY-rect.top)/rect.height*100)+"%")
  }}
  onClick={()=>open("detail",i)}>
- <img loading="lazy" src={"./"+item.image+".webp"} alt="" width={700} height={480}/>
+ <img loading="lazy" src={cover(item.image)} draggable={false} alt="" width={700} height={480}/>
  <i className="beam" aria-hidden="true"/><span className="label"><strong>{item.name}</strong><span>{item.price}</span></span><span className="circle"><ChevronRight size={19} aria-hidden/></span>
  </button>)}</div>
  <p className="note">Цена зависит от класса автомобиля. При сильном загрязнении возможна доплата по согласованию.</p>
@@ -235,7 +235,7 @@ export default function Home(){
  {mode&&<Modal close={close} key={mode+index} wide={mode==="gallery"}>
  {mode==="request"&&<Request show={setDoc} selected={index} category={category} close={close}/>}
  {mode==="prices"&&<PriceList initial={category} detail={(i,c)=>open("detail",i,c)}/>}
- {mode==="detail"&&<><img className="detailPhoto" src={"./"+s.image+".webp"} alt={s.name} width={680} height={310}/><div className="pad"><h2 id="modalName">{s.name}</h2><strong className="cost">{category==null?s.price:estimate(s,category)+" · "+(category+1)+" класс"}</strong><p>{s.desc}</p><Rates item={s} detail={i=>open("detail",i,category)}/><button className="btn" onClick={()=>open("request",index,category)}>Оставить заявку</button><button className="plain" onClick={()=>open("prices",-1,category)}>Весь прайс</button></div></>}
+ {mode==="detail"&&<><img className="detailPhoto" src={cover(s.image)} draggable={false} alt={s.name} width={680} height={310}/><div className="pad"><h2 id="modalName">{s.name}</h2><strong className="cost">{category==null?s.price:estimate(s,category)+" · "+(category+1)+" класс"}</strong><p>{s.desc}</p><Rates item={s} detail={i=>open("detail",i,category)}/><button className="btn" onClick={()=>open("request",index,category)}>Оставить заявку</button><button className="plain" onClick={()=>open("prices",-1,category)}>Весь прайс</button></div></>}
  {mode==="gallery"&&<AlbumView album={index} book={i=>open("request",i)}/>}
  {mode==="reward"&&<div className="pad promo">
   {index===0?<><h2 id="modalName">Сертификат за друга</h2>
