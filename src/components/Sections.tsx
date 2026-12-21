@@ -126,7 +126,7 @@ export function Rewards({show}:{show:(n:number)=>void}){
    </button>
    <button className="reward" onClick={()=>show(1)} aria-haspopup="dialog">
     <Star aria-hidden="true"/><strong>Третья фаза в подарок</strong>
-    <span>Поделитесь впечатлениями с мастером лично. Публичный отзыв не требуется.</span>
+    <span>Поделитесь впечатлениями с мастером лично.</span>
     <b>Условия акции<ChevronRight size={17}/></b>
    </button>
   </div>
