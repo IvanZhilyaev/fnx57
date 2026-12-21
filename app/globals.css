@@ -100,7 +100,7 @@ h2{font-size:clamp(2.2rem,3.45vw,4.3rem);margin-left:-.03em}
 .service .label{transition:transform .42s ease}
 .service:is(:hover,:focus-visible) .label{transform:translateY(-4px)}
 .service:nth-child(3) img{object-position:center 45%}
-.service:hover img,.gallery button:hover img,.building:hover img{transform:scale(1.055)}
+.service:hover img,.gallery button:hover img{transform:scale(1.055)}
 .label{display:grid;gap:6px;color:#cfd9e7;font-size:clamp(.95rem,1.13vw,1.25rem)}
 .label strong,.gallery strong{font:650 clamp(1.3rem,1.73vw,2rem)/1.12 Golos;letter-spacing:-.03em;color:white}
 .circle{width:44px;height:44px;justify-content:center;flex:none;border-radius:50%;border:1px solid #ffffff45;background:#11172080}
@@ -129,7 +129,9 @@ blockquote p{flex:1;font-size:1.09rem;line-height:1.65}
 cite,.textLink{color:var(--soft);font-style:normal}
 .textLink,.notice a{color:var(--blue);text-decoration:underline;text-underline-offset:5px}
 .textLink:hover,.notice a:hover{color:white}
-.building{width:100%;min-width:0;aspect-ratio:1672/941}
+.building{width:100%;min-width:0;aspect-ratio:1492/1054}
+.building img{transition:filter .35s ease}
+.building:hover img{filter:brightness(1.08)}
 .contact h2{margin-bottom:32px}
 .contact>div>a,.contact>div>span{gap:13px;font-size:1.16rem;margin-top:17px}
 .contact .btn{padding-inline:20px}
