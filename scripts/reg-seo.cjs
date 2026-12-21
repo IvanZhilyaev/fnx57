@@ -8,7 +8,7 @@ module.exports = ({out, metadata, phone, vk, maps, services}) => {
   if (host && !/^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/.test(host)) throw Error("Invalid domain");
   if (verification && !/^[a-zA-Z0-9_-]{6,128}$/.test(verification)) throw Error("Invalid verification");
   const url = host ? "https://" + host + "/" : "/";
-  write(".htaccess", "DirectoryIndex index.html\nErrorDocument 404 /404.html");
+  write(".htaccess", "DirectoryIndex index.html\nErrorDocument 404 /404.html\n<IfModule mod_headers.c>\nHeader always set X-Content-Type-Options nosniff\nHeader always set X-Frame-Options DENY\nHeader always set Referrer-Policy no-referrer\nHeader always set Permissions-Policy \"camera=(), microphone=(), geolocation=()\"\nHeader always set Content-Security-Policy \"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'\"\n</IfModule>");
   write("404.html", `<!doctype html><html lang="ru"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>Страница не найдена — Феникс</title>

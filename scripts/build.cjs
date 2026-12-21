@@ -3,6 +3,11 @@ const path = require("node:path");
 const {buildSync} = require("esbuild");
 const root = path.resolve(__dirname, "..");
 const reg = process.argv[2] === "--reg";
+const booking = reg && process.argv[6] === "booking";
+const consentVersion = require("node:crypto").createHash("sha256");
+for (const file of ["src/components/Documents.tsx","src/data/business.ts","src/booking/Request.tsx"])
+  consentVersion.update(fs.readFileSync(path.join(root,file)));
+const rev = consentVersion.digest("hex").slice(0,16);
 const assets = path.join(root, "docs");
 const out = reg ? path.resolve(process.argv[3]) : assets;
 if (reg && path.dirname(out) !== path.join(root, "release")) throw Error("Invalid staging path");
@@ -10,7 +15,7 @@ const build = (platform, contents) => buildSync({
   stdin: { contents, loader:"tsx", resolveDir:root },
   absWorkingDir:root, bundle:true, write:false, jsx:"automatic",
   tsconfigRaw:{compilerOptions:{jsx:"react-jsx"}},
-  define:{"process.env.NODE_ENV":'"production"', "process.env.FNX_REG":String(reg)},
+  define:{"process.env.NODE_ENV":'"production"', "process.env.FNX_REG":String(reg), "process.env.FNX_BOOKING":String(booking),"process.env.FNX_REV":JSON.stringify(rev)},
   platform, format:platform==="browser"?"iife":"cjs", minify:true, charset:reg?"utf8":"ascii",
   loader:{".css":"empty"}, target:"es2020"
 }).outputFiles[0].text;
@@ -26,6 +31,16 @@ new Function("module","exports","require",server)(renderer,renderer.exports,requ
 const {markup,metadata,phone,vk,maps,services,albums} = renderer.exports;
 const extra = reg ? require("./reg-seo.cjs")({out,metadata,phone,vk,maps,services}) : "";
 if (reg) {
+  if (booking) {
+    const api = path.join(out,"api");
+    fs.mkdirSync(api,{recursive:true});
+    for (const file of ["bootstrap.php","submit.php","team.php","worker.php","team.css"]) {
+      fs.copyFileSync(path.join(root,"server",file),path.join(api,file));
+    }
+    const items = Object.fromEntries(services.map(({id,name,rates})=>[id,{name,rates}]));
+    items.consult = {name:"Нужна консультация", rates:[null,null,null,null]};
+    fs.writeFileSync(path.join(api,"catalog.json"),JSON.stringify({version:rev,services:items}));
+  }
   const files = new Set(["ram-studio.webp","centre-sunset.webp","favicon.svg"]);
   for (const dir of ["fonts","licenses"]) {
     const suffix = dir==="fonts" ? ".woff2" : "-license.txt";

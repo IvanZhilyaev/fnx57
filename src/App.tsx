@@ -235,7 +235,7 @@ export default function Home(){
  </main>
  <footer><div className="wrap"><Logo/><a href="#home">Наверх</a></div><div className="wrap identity"><strong>{business.name}</strong><span>ИНН {business.inn}</span><span>ОГРНИП {business.ogrnip}</span></div><DocumentLinks show={setDoc}/></footer>
  {mode&&<Modal close={close} key={mode+index} wide={mode==="gallery"}>
- {mode==="request"&&(process.env.FNX_REG?<div className="pad">
+ {mode==="request"&&(process.env.FNX_REG&&!process.env.FNX_BOOKING?<div className="pad">
   <h2 id="modalName">Запись по телефону</h2>
   {s&&<p>{s.name}{category!=null?" · "+(category+1)+" класс":""}<strong className="cost">{category==null?s.price:estimate(s,category)}</strong></p>}
   <p>{business.hours}. Назовите мастеру марку и модель автомобиля, чтобы уточнить цену и выбрать время визита.</p>
@@ -246,14 +246,13 @@ export default function Home(){
  {mode==="detail"&&<><img className="detailPhoto" src={cover(s.image)} draggable={false} alt={s.name} width={680} height={310}/><div className="pad"><h2 id="modalName">{s.name}</h2><strong className="cost">{category==null?s.price:estimate(s,category)+" · "+(category+1)+" класс"}</strong><p>{s.desc}</p><Rates item={s} detail={i=>open("detail",i,category)}/><button className="btn" onClick={()=>open("request",index,category)}>{process.env.FNX_REG?"Записаться":"Оставить заявку"}</button><button className="plain" onClick={()=>open("prices",-1,category)}>Весь прайс</button></div></>}
  {mode==="gallery"&&<AlbumView album={index} book={i=>open("request",i)}/>}
  {mode==="reward"&&<div className="pad promo">
-  {process.env.FNX_REG||index===0?<><h2 id="modalName">Сертификат за друга</h2>
+  {index===0?<><h2 id="modalName">Сертификат за друга</h2>
    <p>Порекомендуйте «Феникс» другу. При записи на оклейку пусть он сообщит мастеру, кто посоветовал наш центр.</p>
-   <p>Подходит любая оклейка. После выполнения работ вы получите бессрочный сертификат на услуги детейлинга номиналом 3 000, 4 000 или 5 000 ₽. Свой номинал уточните у мастера.</p>
+   <p>Подходит любая оклейка. После выполнения работ вы получите бессрочный сертификат на услуги детейлинга номиналом 3 000, 4 000 или 5 000 ₽. Номинал согласуйте с мастером до оклейки.</p>
    <button className="btn" onClick={()=>open("detail",0)}>Об оклейке</button>
   </>:<><h2 id="modalName">Третья фаза в подарок</h2>
-   <p>После визита оставьте честный отзыв на одной из площадок. В подарок нанесём защитный состав на кузов после мойки. Оценка может быть любой.</p>
-   <p>До мойки уточните у мастера сроки и порядок получения подарка.</p>
-   <div className="platforms"><a className="ink" href={maps+"reviews/"} {...blank}>Яндекс Карты</a><a className="ink" href={vk} {...blank}>ВКонтакте</a><span>Авито</span></div>
+   <p>Расскажите мастеру лично, как прошёл визит и что нам стоит улучшить. За обратную связь мы подарим третью фазу мойки — нанесение защитного состава на кузов.</p>
+   <p>Подойдёт любое мнение, в том числе критика. Публиковать отзыв, ставить оценку или показывать скриншот не нужно. Уточните у мастера срок действия предложения до мойки.</p>
   </>}
   <a className="plain" href={phone}>Уточнить условия по телефону</a>
  </div>}

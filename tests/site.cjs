@@ -47,3 +47,7 @@ assert.equal(draftURL(recipient,body),"")
 assert.equal(draftURL("bad@example.com?cc=another@example.com",body),"")
 assert.equal(new URL(draftURL("test@example.com",body)).searchParams.get("body"),body)
 console.log("Passed",services.length*carClasses.length,"combinations,",albums.length,"albums,",albums.reduce((n,a)=>n+a.photos.length,0),"photos, mail draft encoding; recipient enabled:",!!recipient)
+
+const publicApp=fs.readFileSync("docs/app.js","utf8")
+assert.ok(publicApp.includes("mail-config.json") && !publicApp.includes("api/submit.php"),"Проверьте режим GitHub Pages")
+assert.ok(fs.readFileSync("docs/index.html","utf8").includes("Публичный отзыв не требуется"))

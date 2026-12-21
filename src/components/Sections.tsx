@@ -119,16 +119,16 @@ export function Rewards({show}:{show:(n:number)=>void}){
  return <section className="section wrap" id="offers">
   <div className="row"><h2>Реферальная программа</h2></div>
   <div className="offers">
-   <button className="reward" style={process.env.FNX_REG?{gridColumn:"1/-1"}:undefined} onClick={()=>show(0)} aria-haspopup="dialog">
+   <button className="reward" onClick={()=>show(0)} aria-haspopup="dialog">
     <Gift aria-hidden="true"/><strong>Сертификат за друга</strong>
     <span>За любую оклейку автомобиля друга получите бессрочный сертификат на 3 000, 4 000 или 5 000 ₽.</span>
     <b>Условия акции<ChevronRight size={17}/></b>
    </button>
-   {!process.env.FNX_REG&&<button className="reward" onClick={()=>show(1)} aria-haspopup="dialog">
+   <button className="reward" onClick={()=>show(1)} aria-haspopup="dialog">
     <Star aria-hidden="true"/><strong>Третья фаза в подарок</strong>
-    <span>Поделитесь впечатлениями о визите на Яндекс Картах, во ВКонтакте или на Авито.</span>
+    <span>Поделитесь впечатлениями с мастером лично. Публичный отзыв не требуется.</span>
     <b>Условия акции<ChevronRight size={17}/></b>
-   </button>}
+   </button>
   </div>
  </section>
 }

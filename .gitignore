@@ -8,3 +8,6 @@ __pycache__/
 Thumbs.db
 .vscode/
 /release/
+fnx57-private/
+*.sqlite
+*.sqlite-*

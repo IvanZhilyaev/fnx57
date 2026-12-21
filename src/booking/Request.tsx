@@ -25,7 +25,9 @@ export function Request({selected,category,close,show}:{selected:number;category
  const quote=carClass!==undefined&&item ? (carClass+1)+" класс · "+carClasses[carClass]+" · "+estimate(item,carClass) : (item?.price??"")
  const [brand,setBrand]=useState(""),[model,setModel]=useState(""),[version,setVersion]=useState("")
  const [manualBrand,setManualBrand]=useState(""),[manualModel,setManualModel]=useState(""),[year,setYear]=useState("")
- const [name,setName]=useState("Тест"),[tel,setTel]=useState("+7 000 000-00-00")
+ const [name,setName]=useState(process.env.FNX_BOOKING?"":"Тест"),[tel,setTel]=useState(process.env.FNX_BOOKING?"":"+7 000 000-00-00")
+ const [pending,setPending]=useState(false),[ticket,setTicket]=useState("")
+ const sending=useRef(false)
  const heading=useRef<HTMLHeadingElement>(null)
  const models=cars[brand]??{}, generations=models[model]??[]
  const manual=brand===other||model===other
@@ -34,7 +36,7 @@ export function Request({selected,category,close,show}:{selected:number;category
   const title=heading.current
   if(title){title.focus({preventScroll:true});title.closest("dialog")?.scrollTo(0,0)}
  },[step])
- function submit(e:FormEvent<HTMLFormElement>){
+ async function submit(e:FormEvent<HTMLFormElement>){
   e.preventDefault()
   const form=e.currentTarget
   setError("")
@@ -45,16 +47,44 @@ export function Request({selected,category,close,show}:{selected:number;category
   }
   if((name.match(/[А-Яа-яЁёA-Za-z]/g)??[]).length<2){setError("Укажите имя, минимум две буквы.");form.querySelector<HTMLInputElement>("[name=client]")?.focus();return}
   if(!/^(?:7|8)?[0-9]{10}$/.test(tel.replace(/[\s()+-]/g,""))){setError("Проверьте номер. Пример +7 900 000-00-00.");form.querySelector<HTMLInputElement>("[name=phone]")?.focus();return}
+  if(process.env.FNX_BOOKING){
+   if(sending.current)return
+   sending.current=true
+   setPending(true)
+   const fields=new FormData(form)
+   const timeout=new AbortController()
+   const timer=setTimeout(()=>timeout.abort(),12000)
+   try{
+    const response=await fetch("./api/submit.php",{
+     method:"POST",headers:{"Content-Type":"application/json"},credentials:"omit",redirect:"error",signal:timeout.signal,
+     body:JSON.stringify({client:name.trim(),phone:tel.trim(),car,service:item?.id??"consult",
+      category:item?carClass??null:null,agree:fields.get("agree")==="on",website:fields.get("website"),version:process.env.FNX_REV})
+    })
+    if(response.status===429){setError("Слишком много попыток. Попробуйте позже или позвоните нам.");return}
+    if(response.status===409){setError("Условия обновились. Обновите страницу перед отправкой.");return}
+    if(response.status===422){setError("Проверьте имя, телефон, автомобиль и согласие.");return}
+    if(!response.ok)throw Error()
+    const result=await response.json()
+    if(result.ok!==true||!/^[A-F0-9]{12}$/.test(result.id))throw Error()
+    setTicket(result.id)
+   }catch{setError("Приём заявки не подтверждён. Позвоните в центр или повторите попытку. Одинаковые заявки в течение пяти минут объединяются.");return}
+   finally{clearTimeout(timer);sending.current=false;setPending(false)}
+  }
   setStep(3)
  }
  function back(){setError("");setStep(1)}
- if(step===3)return <MailPreview close={close} edit={()=>setStep(2)} body={[
+ if(step===3&&process.env.FNX_BOOKING)return <div className="pad success" role="status">
+  <h2 id="modalName" ref={heading} tabIndex={-1}>Заявка принята</h2>
+  <p>Номер обращения — {ticket}. Мы свяжемся с вами для уточнения деталей. Время визита ещё не забронировано.</p>
+  <button className="btn" onClick={close}>Готово</button>
+ </div>
+ if(!process.env.FNX_BOOKING&&step===3)return <MailPreview close={close} edit={()=>setStep(2)} body={[
   "ТЕСТ · Без записи",service,car,quote,"Имя — "+name.trim(),"Телефон — "+tel.trim()
  ].filter(Boolean).join("\r\n")}/>
  return <div className="pad booking">
   <div className="stepLine"><span>Шаг {step} из 2</span><i/><i className={step===2?"active":""}/></div>
   <h2 id="modalName" tabIndex={-1} ref={heading}>{step===1?"Услуга и автомобиль":"Ваши контакты"}</h2>
-  <p className="testNote">Тестовая форма. {step===1?"Выберите услугу и автомобиль.":"Используйте только вымышленные данные. На следующем шаге вы увидите черновик письма."}</p>
+  {process.env.FNX_BOOKING?<p className="testNote">{step===1?"Выберите услугу и автомобиль.":"Мастер перезвонит, чтобы уточнить детали и согласовать время."} <a className="ink" href="tel:+79066606665">+7 (906) 660-66-65</a></p>:<p className="testNote">Тестовая форма. {step===1?"Выберите услугу и автомобиль.":"Используйте только вымышленные данные. На следующем шаге вы увидите черновик письма."}</p>}
   <form key={step} onSubmit={submit} method="dialog" autoComplete="off">
   {step===1?<><Choice label="Услуга" value={service} onChange={setService} placeholder="Выберите услугу" options={["Нужна консультация",...services.map(s=>s.name)]}/>
    {item&&<label>Класс авто<span className="select"><select aria-label="Класс авто" value={carClass??""} onChange={e=>setClass(e.target.value===""?undefined:Number(e.target.value))}>
@@ -74,16 +104,17 @@ export function Request({selected,category,close,show}:{selected:number;category
     </div>}
    {(manual||version===other)&&<Choice label="Год выпуска" value={year} onChange={setYear} options={Array.from({length:currentYear-1899},(_,i)=>String(currentYear-i))} placeholder="Выберите год"/>}
   </>:<>
-   <button className="carSummary" onClick={back} type="button" aria-label={["Изменить автомобиль и услугу",car,service,quote].filter(Boolean).join(". ")}><CarFront/><span><b>{car}</b>{service}{quote&&<span className="bookingQuote">{quote}</span>}</span><Pencil size={17}/></button>
+   <button className="carSummary" disabled={pending} onClick={back} type="button" aria-label={["Изменить автомобиль и услугу",car,service,quote].filter(Boolean).join(". ")}><CarFront/><span><b>{car}</b>{service}{quote&&<span className="bookingQuote">{quote}</span>}</span><Pencil size={17}/></button>
    <div className="carPair">
     <label>Ваше имя<input name="client" maxLength={70} value={name} onChange={e=>setName(e.target.value)} placeholder="Алексей" required/></label>
     <label>Телефон<input type="tel" inputMode="tel" name="phone" maxLength={22} value={tel} onChange={e=>setTel(e.target.value)} placeholder="+7 900 000-00-00" required/></label>
    </div>
-   <div className="consent"><input type="checkbox" required id="agree"/><div><label htmlFor="agree">Даю согласие на обработку персональных данных для проверки формы и подготовки тестового письма.</label>
+   {process.env.FNX_BOOKING&&<input type="text" name="website" tabIndex={-1} autoComplete="off" hidden style={{display:"none"}}/>}
+   <div className="consent"><input type="checkbox" name="agree" required id="agree"/><div><label htmlFor="agree">{process.env.FNX_BOOKING?"Даю согласие на обработку персональных данных для ответа на заявку и обратного звонка.":"Даю согласие на обработку персональных данных для проверки формы и подготовки тестового письма."}</label>
    <button className="ink" type="button" onClick={()=>show("consent")}>Текст согласия</button><button type="button" className="ink" onClick={()=>show("privacy")}>Политика конфиденциальности</button></div></div>
   </>}
   <span role="alert">{error}</span>
-  <div className="formNav">{step===2&&<button type="button" className="prevStep" onClick={back}><ChevronLeft size={17}/>Назад</button>}<button className="btn" type="submit">{step===1?<>Далее<ChevronRight size={19}/></>:"Подготовить письмо"}</button></div>
+  <div className="formNav">{step===2&&<button type="button" className="prevStep" disabled={pending} onClick={back}><ChevronLeft size={17}/>Назад</button>}<button className="btn" type="submit" disabled={pending}>{step===1?<>Далее<ChevronRight size={19}/></>:process.env.FNX_BOOKING?(pending?"Отправляем…":"Отправить заявку"):"Подготовить письмо"}</button></div>
   </form>
  </div>
 }

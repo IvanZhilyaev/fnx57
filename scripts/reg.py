@@ -30,14 +30,20 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def verify(site, host, code):
+def verify(site, host, code, booking=False):
     html = (site / "index.html").read_text(encoding="utf-8")
     app = (site / "app.js").read_text(encoding="utf-8")
     robots = (site / "robots.txt").read_text(encoding="utf-8")
     require(html.count("<h1>") == 1 and 'href="tel:+79066606665"' in html, "Проверьте заголовок и телефон")
-    require("Записаться" in html and "Запись по телефону" in app, "Нет записи по телефону")
+    require("Записаться" in html and "Третья фаза в подарок" in html and "Публичный отзыв не требуется" in html, "Условия акции")
+    require((site / "api").exists() == booking, "Неверный пакет API")
+    if booking:
+        require("api/submit.php" in app and "Отправить заявку" in app, "Нет формы")
+        require(set(p.name for p in (site / "api").iterdir()) == {"submit.php","team.php","worker.php","bootstrap.php","catalog.json","team.css"}, "Проверьте комплект API")
+    else:
+        require("Запись по телефону" in app, "Нет записи по телефону")
     for marker in ["github.io", "pages.dev", "GitHub Pages", "mail-config.json", "Оставить заявку",
-                   "Третья фаза в подарок", "mc.yandex.ru", "vk1.a.", "@icloud.com"]:
+                   "Поделитесь впечатлениями о визите на Яндекс Картах", "mc.yandex.ru", "vk1.a.", "@icloud.com"]:
         require(marker not in html + app, "Проверьте версию сайта: " + marker)
     require(not (site / "mail-config.json").exists(), "В сборке есть файл почты")
     for rel in ["404.html", "phoenix.js", ".htaccess", "favicon.svg", "app.js", "style.css"]:
@@ -59,13 +65,13 @@ def verify(site, host, code):
     require(tokens == ([code] if code else []), "Ошибка подтверждения Яндекса")
 
 
-def build(host="", code="", check=False):
+def build(host="", code="", check=False, booking=False):
     with TemporaryDirectory(dir=OUT) as work:
         site = Path(work)
-        subprocess.run(["node", "scripts/build.cjs", "--reg", str(site), host, code], cwd=ROOT, check=True)
-        verify(site, host, code)
+        subprocess.run(["node", "scripts/build.cjs", "--reg", str(site), host, code, "booking" if booking else "phone"], cwd=ROOT, check=True)
+        verify(site, host, code, booking)
         files = sorted(f for f in site.rglob("*") if f.is_file())
-        name = "FNX57-" + (host or "PREVIEW") + ".zip"
+        name = "FNX57-" + ("BOOKING-" if booking else "") + (host or "PREVIEW") + ".zip"
         tmp = site / "package.zip"
         with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as z:
             for file in files:
@@ -88,7 +94,10 @@ def main():
     mode.add_argument("--domain", type=domain)
     mode.add_argument("--check", action="store_true")
     parser.add_argument("--verification", default="")
+    parser.add_argument("--booking", action="store_true")
     args = parser.parse_args()
+    if args.booking and not (args.domain or args.check):
+        parser.error("Для формы заявок требуется домен и настроенный сервер")
     if args.verification and (not args.domain or not re.fullmatch(r"[a-zA-Z0-9_-]{6,128}", args.verification)):
         parser.error("Нужны --domain и только значение content из метатега Вебмастера.")
     OUT.mkdir(exist_ok=True)
@@ -97,6 +106,7 @@ def main():
     if args.check:
         build(check=True)
         build("center.example", "0123456789abcdef", check=True)
+        build("center.example", check=True, booking=True)
         require(domain("пример.рф") == "xn--e1afmkfd.xn--p1ai", "Проверьте IDN")
         for value in ["localhost", "https://a.ru", "a.ru/page", "a.ru:443", "127.0.0.1", "x.pages.dev"]:
             try:
@@ -106,7 +116,7 @@ def main():
             raise ValueError("Некорректный адрес принят: " + value)
         print("REG.RU: preview and production checks passed")
     else:
-        build(args.domain or "", args.verification)
+        build(args.domain or "", args.verification, booking=args.booking)
 
 
 if __name__ == "__main__":
