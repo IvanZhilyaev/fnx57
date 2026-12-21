@@ -2,24 +2,52 @@ const fs = require("node:fs");
 const path = require("node:path");
 const {buildSync} = require("esbuild");
 const root = path.resolve(__dirname, "..");
-const out = path.join(root, "docs");
+const reg = process.argv[2] === "--reg";
+const assets = path.join(root, "docs");
+const out = reg ? path.resolve(process.argv[3]) : assets;
+if (reg && path.dirname(out) !== path.join(root, "release")) throw Error("Invalid staging path");
 const build = (platform, contents) => buildSync({
   stdin: { contents, loader:"tsx", resolveDir:root },
   absWorkingDir:root, bundle:true, write:false, jsx:"automatic",
   tsconfigRaw:{compilerOptions:{jsx:"react-jsx"}},
-  define:{"process.env.NODE_ENV":'"production"'},
-  platform, format:platform==="browser"?"iife":"cjs", minify:true,
+  define:{"process.env.NODE_ENV":'"production"', "process.env.FNX_REG":String(reg)},
+  platform, format:platform==="browser"?"iife":"cjs", minify:true, charset:reg?"utf8":"ascii",
   loader:{".css":"empty"}, target:"es2020"
 }).outputFiles[0].text;
 const server = build("node", `
   import Home from "./src/App";
   import {metadata} from "./src/metadata";
   import {renderToString} from "react-dom/server";
-  module.exports = {markup:renderToString(<Home/>),metadata};
+  import {phone,vk,maps,services,albums} from "./src/data/content";
+  module.exports = {markup:renderToString(<Home/>),metadata,phone,vk,maps,services,albums};
 `);
 const renderer = {exports:{}};
 new Function("module","exports","require",server)(renderer,renderer.exports,require);
-const {markup,metadata} = renderer.exports;
+const {markup,metadata,phone,vk,maps,services,albums} = renderer.exports;
+const extra = reg ? require("./reg-seo.cjs")({out,metadata,phone,vk,maps,services}) : "";
+if (reg) {
+  const files = new Set(["ram-studio.webp","centre-sunset.webp","favicon.svg"]);
+  for (const dir of ["fonts","licenses"]) {
+    const suffix = dir==="fonts" ? ".woff2" : "-license.txt";
+    for (const file of fs.readdirSync(path.join(assets,dir))) {
+      if (file.endsWith(suffix)) files.add(dir+"/"+file);
+    }
+  }
+  for (const s of services) files.add("covers/"+s.image+".webp");
+  for (const album of albums) {
+    files.add("covers/album-"+album.id+".webp");
+    for (const photo of album.photos) {
+      files.add(photo.image);
+      files.add(photo.thumb);
+    }
+  }
+  for (const file of files) {
+    if (!/^[\w-]+(?:\/[\w-]+)*\.(webp|svg|txt|woff2)$/.test(file)) throw Error(file);
+    const target = path.join(out,file);
+    fs.mkdirSync(path.dirname(target),{recursive:true});
+    fs.copyFileSync(path.join(assets,file),target);
+  }
+}
 const client = build("browser", `
   import Home from "./src/App";
   import {hydrateRoot} from "react-dom/client";
@@ -34,7 +62,7 @@ const html = `<!doctype html><html lang="ru"><head>
 <meta name="theme-color" content="#07090c">
 <meta property="og:title" content="${metadata.openGraph.title}">
 <meta property="og:description" content="${metadata.openGraph.description}">
-<meta property="og:image" content="${metadata.openGraph.images[0]}">
+<meta property="og:image" content="${metadata.openGraph.images[0]}">${extra}
 <meta property="og:locale" content="ru_RU">
 <link rel="icon" href="./favicon.svg?v=mono1">
 <link rel="preload" href="./fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin="anonymous">
@@ -42,7 +70,7 @@ const html = `<!doctype html><html lang="ru"><head>
 <link rel="stylesheet" href="./style.css?v=${styleVersion}">
 <script defer src="./app.js?v=${version}"></script>
 </head><body><div id="root">${markup}</div></body></html>`;
-if(!html.includes("Оставить заявку")) throw Error("Unexpected output");
+if(!html.includes(reg?"Записаться":"Оставить заявку")) throw Error("Unexpected output");
 fs.mkdirSync(out,{recursive:true});
 buildSync({entryPoints:[path.join(root,"src/animation/phoenix.mjs")], bundle:true, loader:{".svg":"text"}, minify:true, outfile:path.join(out,"phoenix.js")});
 fs.copyFileSync(path.join(root,"src/styles/globals.css"),path.join(out,"style.css"));

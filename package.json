@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build.cjs",
-    "test": "node tests/site.cjs"
+    "test": "node tests/site.cjs",
+    "reg": "python -B scripts/reg.py",
+    "test:reg": "python -B scripts/reg.py --check"
   },
   "engines": {"node": ">=22"},
   "dependencies": {

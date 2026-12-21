@@ -1,5 +1,7 @@
 # FNX57 · Детейлинг-центр «Феникс»
 
+[Перенос на REG.RU, домен, SEO и запуск рекламы](REG-RU.md) · [Инструкция по обновлению сайта](EDITING.md)
+
 Орёл, ул. Весёлая, 2Б · [GitHub Pages](https://ivanzhilyaev.github.io/fnx57/) · [Cloudflare Pages](https://fnx57.pages.dev/)
 
 **[Как менять услуги, цены, тексты и публиковать сайт](EDITING.md)**

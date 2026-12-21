@@ -53,6 +53,8 @@ function Studio({paused}:{paused:boolean}){
    observer.observe(el)
    function init(){
     if(!img.naturalWidth)return
+    // A file:// image cannot reliably be used as a WebGL texture.
+    if(location.protocol==="file:"){el.classList.add("fallback");return}
     pass=mountStudio(canvas,img)
     if(pass){pass.draw(state.phase);resize.observe(el)}
     else el.classList.add("fallback")
@@ -224,7 +226,7 @@ export default function Home(){
  </section>
  <Projects choose={i=>open("gallery",i)}/>
  <Rewards show={i=>open("reward",i)}/>
- <section className="about" id="about"><i className="beam" aria-hidden="true"/><div className="wrap aboutInner"><div><h2>Детейлинг в «Фениксе»</h2><p>Кому-то важно сохранить заводской лак на новом автомобиле. Кто-то хочет убрать следы прошлых моек или вернуть мягкость кожаным сиденьям.</p><p>Приезжайте на Весёлую, 2Б. Покажите мастеру, что вас беспокоит, и вместе подберите уход. В зоне ожидания есть кофе и Wi-Fi.</p><button className="btn" onClick={()=>open("request")}>Оставить заявку</button></div><div className="emblem"><Phoenix paused={reducedMotion||!!mode||!!doc}/></div></div></section>
+ <section className="about" id="about"><i className="beam" aria-hidden="true"/><div className="wrap aboutInner"><div><h2>Детейлинг в «Фениксе»</h2><p>Кому-то важно сохранить заводской лак на новом автомобиле. Кто-то хочет убрать следы прошлых моек или вернуть мягкость кожаным сиденьям.</p><p>Приезжайте на Весёлую, 2Б. Покажите мастеру, что вас беспокоит, и вместе подберите уход. В зоне ожидания есть кофе и Wi-Fi.</p><button className="btn" onClick={()=>open("request")}>{process.env.FNX_REG?"Записаться":"Оставить заявку"}</button></div><div className="emblem"><Phoenix paused={reducedMotion||!!mode||!!doc}/></div></div></section>
  <Testimonials/>
  <section className="section wrap contact" id="contacts"><div><h2>Контакты</h2>
  <a href={maps} {...blank}><MapPin/>Орёл, ул. Весёлая, 2Б</a><span><Clock3/>Ежедневно с 10:00 до 20:00</span><a href={phone}><Phone/>+7 (906) 660-66-65</a>
@@ -233,12 +235,18 @@ export default function Home(){
  </main>
  <footer><div className="wrap"><Logo/><a href="#home">Наверх</a></div><div className="wrap identity"><strong>{business.name}</strong><span>ИНН {business.inn}</span><span>ОГРНИП {business.ogrnip}</span></div><DocumentLinks show={setDoc}/></footer>
  {mode&&<Modal close={close} key={mode+index} wide={mode==="gallery"}>
- {mode==="request"&&<Request show={setDoc} selected={index} category={category} close={close}/>}
+ {mode==="request"&&(process.env.FNX_REG?<div className="pad">
+  <h2 id="modalName">Запись по телефону</h2>
+  {s&&<p>{s.name}{category!=null?" · "+(category+1)+" класс":""}<strong className="cost">{category==null?s.price:estimate(s,category)}</strong></p>}
+  <p>{business.hours}. Назовите мастеру марку и модель автомобиля, чтобы уточнить цену и выбрать время визита.</p>
+  <a className="btn" href={phone}><Phone size={18}/>+7 (906) 660-66-65</a>
+  <a className="plain" href={vk} {...blank}>Группа «Феникса» во ВКонтакте</a>
+ </div>:<Request show={setDoc} selected={index} category={category} close={close}/>)}
  {mode==="prices"&&<PriceList initial={category} detail={(i,c)=>open("detail",i,c)}/>}
- {mode==="detail"&&<><img className="detailPhoto" src={cover(s.image)} draggable={false} alt={s.name} width={680} height={310}/><div className="pad"><h2 id="modalName">{s.name}</h2><strong className="cost">{category==null?s.price:estimate(s,category)+" · "+(category+1)+" класс"}</strong><p>{s.desc}</p><Rates item={s} detail={i=>open("detail",i,category)}/><button className="btn" onClick={()=>open("request",index,category)}>Оставить заявку</button><button className="plain" onClick={()=>open("prices",-1,category)}>Весь прайс</button></div></>}
+ {mode==="detail"&&<><img className="detailPhoto" src={cover(s.image)} draggable={false} alt={s.name} width={680} height={310}/><div className="pad"><h2 id="modalName">{s.name}</h2><strong className="cost">{category==null?s.price:estimate(s,category)+" · "+(category+1)+" класс"}</strong><p>{s.desc}</p><Rates item={s} detail={i=>open("detail",i,category)}/><button className="btn" onClick={()=>open("request",index,category)}>{process.env.FNX_REG?"Записаться":"Оставить заявку"}</button><button className="plain" onClick={()=>open("prices",-1,category)}>Весь прайс</button></div></>}
  {mode==="gallery"&&<AlbumView album={index} book={i=>open("request",i)}/>}
  {mode==="reward"&&<div className="pad promo">
-  {index===0?<><h2 id="modalName">Сертификат за друга</h2>
+  {process.env.FNX_REG||index===0?<><h2 id="modalName">Сертификат за друга</h2>
    <p>Порекомендуйте «Феникс» другу. При записи на оклейку пусть он сообщит мастеру, кто посоветовал наш центр.</p>
    <p>Подходит любая оклейка. После выполнения работ вы получите бессрочный сертификат на услуги детейлинга номиналом 3 000, 4 000 или 5 000 ₽. Свой номинал уточните у мастера.</p>
    <button className="btn" onClick={()=>open("detail",0)}>Об оклейке</button>

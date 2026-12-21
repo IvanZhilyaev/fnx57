@@ -86,7 +86,7 @@ export function AlbumView({album,book}:{album:number;book:(i:number)=>void}){
   </div>
   <div className="albumBottom">
    <div className="thumbs" ref={strip}>{photos.map(({image,desc,thumb},i)=><button aria-pressed={i===photo} key={image} aria-label={"Фото "+(i+1)+". "+desc} onClick={()=>select(i)}><img draggable={false} alt="" loading="lazy" src={"./"+thumb}/></button>)}</div>
-   <button className="btn" onClick={()=>book(serviceIndex(current.service??service??""))}>Оставить заявку<ArrowUpRight size={18}/></button>
+   <button className="btn" onClick={()=>book(serviceIndex(current.service??service??""))}>{process.env.FNX_REG?"Записаться":"Оставить заявку"}<ArrowUpRight size={18}/></button>
   </div>
  </div>
 }
@@ -119,16 +119,16 @@ export function Rewards({show}:{show:(n:number)=>void}){
  return <section className="section wrap" id="offers">
   <div className="row"><h2>Реферальная программа</h2></div>
   <div className="offers">
-   <button className="reward" onClick={()=>show(0)} aria-haspopup="dialog">
+   <button className="reward" style={process.env.FNX_REG?{gridColumn:"1/-1"}:undefined} onClick={()=>show(0)} aria-haspopup="dialog">
     <Gift aria-hidden="true"/><strong>Сертификат за друга</strong>
     <span>За любую оклейку автомобиля друга получите бессрочный сертификат на 3 000, 4 000 или 5 000 ₽.</span>
     <b>Условия акции<ChevronRight size={17}/></b>
    </button>
-   <button className="reward" onClick={()=>show(1)} aria-haspopup="dialog">
+   {!process.env.FNX_REG&&<button className="reward" onClick={()=>show(1)} aria-haspopup="dialog">
     <Star aria-hidden="true"/><strong>Третья фаза в подарок</strong>
     <span>Поделитесь впечатлениями о визите на Яндекс Картах, во ВКонтакте или на Авито.</span>
     <b>Условия акции<ChevronRight size={17}/></b>
-   </button>
+   </button>}
   </div>
  </section>
 }

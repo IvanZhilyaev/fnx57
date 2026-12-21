@@ -41,7 +41,7 @@ export function Estimate({book}:{book:(service:number,category:number)=>void}){
    <output htmlFor="calcClass calcService" aria-live="polite" aria-atomic="true">
     {amount===consultation?"Стоимость":"По прайсу"}<strong className={amount===consultation?"consult":""} key={amount}>{amount}</strong>
    </output>
-   <button className="btn" onClick={()=>book(service,category)}><CalendarDays size={20} aria-hidden="true"/>Оставить заявку</button>
+   <button className="btn" onClick={()=>book(service,category)}><CalendarDays size={20} aria-hidden="true"/>{process.env.FNX_REG?"Записаться":"Оставить заявку"}</button>
   </div>
  </section>
 }
