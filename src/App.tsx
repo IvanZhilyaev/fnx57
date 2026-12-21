@@ -209,7 +209,7 @@ export default function Home(){
  <Notices doc={doc} show={setDoc} close={()=>setDoc(null)}/>
  <section className="section wrap" id="services">
  <div className="row"><h2>Наши услуги</h2><button className="priceLink" onClick={()=>open("prices")}><List size={20}/>Весь прайс</button></div>
- <div className="services">{services.map((item,i)=>item.extra?null:<button className="service" key={item.name}
+ <div className="services">{services.map((item,i)=>!item.card?null:<button className="service" key={item.id}
  onPointerMove={event=>{
   if(event.pointerType!=="mouse"||reducedMotion)return
   const el=event.currentTarget,rect=el.getBoundingClientRect()

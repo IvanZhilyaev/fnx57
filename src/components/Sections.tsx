@@ -2,7 +2,7 @@ import {useState,useRef,useEffect} from "react"
 import {ChevronLeft,ChevronRight,ArrowUpRight,Images,Gift,Star} from "lucide-react"
 import {gsap} from "gsap"
 import {useGSAP} from "@gsap/react"
-import {cover,albums,serviceIndex,services,estimate,carClasses,classDetails,related,type Service} from "../data/content"
+import {cover,albums,serviceIndex,services,estimate,carClasses,classDetails,type Service} from "../data/content"
 
 const countPhotos=(n:number)=>n+" фото"
 
@@ -95,7 +95,7 @@ export function Rates({item,detail}:{item:Service;detail:(i:number)=>void}){
  return <>{item.rates.some(n=>n!=null)&&<dl className="rates">
   {carClasses.map((name,i)=><div key={name}><dt><b>{i+1} класс</b>{classDetails[i]}</dt><dd>{estimate(item,i)}</dd></div>)}
  </dl>}
- {related[item.id]&&<div className="variants"><h3>Другие варианты</h3>{related[item.id].map(id=>{
+ {item.variants.length>0&&<div className="variants"><h3>Другие варианты</h3>{item.variants.map(id=>{
   const i=serviceIndex(id),s=services[i]
   return <button key={id} className="line" onClick={()=>detail(i)}>{s.name}<span>{s.price}</span><ChevronRight size={17}/></button>
  })}</div>}

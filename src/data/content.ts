@@ -1,3 +1,6 @@
+import catalog from "./albums.json"
+import offers from "./services.json"
+
 export const maps="https://yandex.ru/maps/org/feniks/223033209474/";
 export const vk="https://vk.ru/fnx57";
 export const phone="tel:+79066606665";
@@ -5,49 +8,27 @@ export const route="https://yandex.ru/maps/?rtext=~52.971976,36.041343&rtt=auto"
 export const carClasses=["Легковые","Кроссоверы","Внедорожники","Крупные авто"] as const
 export const classDetails=["Гольф-класс и легковые автомобили","Кроссоверы и бизнес-класс","Внедорожники и S-класс","Крупные внедорожники, микроавтобусы и автомобили люкс-класса"]
 export const consultation="После консультации"
-type Rates=[number|null,number|null,number|null,number|null]
 const rubles=new Intl.NumberFormat("ru-RU",{useGrouping:true})
 export const money=(n:number)=>rubles.format(n)+" ₽"
-function service(id:string,name:string,image:string,desc:string,rates:Rates=[null,null,null,null],extra=false){
- const amounts=rates.filter((n):n is number=>n!==null)
- const price=amounts.length===0?consultation:
-  amounts.length===4&&new Set(amounts).size===1?money(amounts[0]):"от "+money(Math.min(...amounts))
- return {id,name,image,desc,rates,price,extra}
-}
-export const services=[
- service("film","Оклейка плёнкой","film","Защитим от сколов весь кузов или только зоны риска. Подберём плёнку для капота, бампера, крыльев, зеркал и других деталей. Стоимость зависит от материала и площади оклейки."),
- service("polish","Полировка кузова","polish","Убираем мелкие царапины и следы от моек, возвращаем лаку глубину цвета и ровный блеск. Степень полировки подбираем после осмотра покрытия.",[14000,16000,18000,18000]),
- service("interior","Химчистка салона","interior","Чистим сиденья, ковролин, дверные карты и пластик. Подбираем составы для кожи и ткани, прорабатываем швы и труднодоступные места.",[14000,16000,18000,20000]),
- service("ceramic","Керамика кузова (1 слой)","ceramic","Подготовим кузов и нанесём керамический состав в один слой. Покрытие усиливает блеск лака и облегчает уход за автомобилем.",[15000,15000,17000,17000]),
- service("wash","Мойка «Стандарт»","wash","Двухфазная мойка кузова, сушка, уход за ковриками и шинами. Протираем лобовое стекло, пылесосим салон, проводим влажную уборку и очищаем педали.",[1500,1700,1900,2100]),
- service("chrome","Антихром","chrome","Закроем хромированные элементы чёрной плёнкой. Можно изменить цвет окантовки окон, молдингов, решётки радиатора или отдельных деталей."),
- service("dent","Удаление вмятин","dent","Оценим глубину вмятины, состояние краски и доступ с обратной стороны детали. Если покрытие цело и форма повреждения позволяет, выправим металл без окрашивания."),
- service("equipment","Установка допоборудования","equipment","Устанавливаем доводчики дверей, электропривод багажника и другое дополнительное оборудование. Проверим совместимость комплекта с вашим автомобилем."),
- service("sound","Шумоизоляция дверей","sound","Снимаем обшивку дверей и укладываем вибро- и шумоизоляционные материалы, чтобы уменьшить гул дороги и дребезг панелей."),
- service("ozone","Озонация салона","ozone","Обрабатываем салон озоном, чтобы устранить стойкие запахи. После процедуры проветриваем автомобиль."),
- service("glass","Полировка стёкол","glass","Осмотрим стекло при направленном свете и определим, какие потёртости и следы от щёток можно убрать полировкой."),
- service("lights","Полировка фар","lights","Устраняем поверхностные потёртости и помутнение пластика, возвращаем фарам прозрачность.",[2000,2000,2000,2000]),
- service("signature","Мойка «Фирменный»","wash","К комплексу «Стандарт» добавляем третью фазу, обработку дисков, турбосушку, уборку багажника, уход за пластиком, очистку стёкол и шин.",[3000,3400,3700,4100],true),
- service("body","Мойка «Кузов»","wash","Двухфазная мойка кузова, сушка, очистка ковриков и наружной стороны стёкол.",[900,1000,1100,1200],true),
- service("spot","Локальная полировка","polish","Точечная обработка участка лакокрасочного покрытия. Перед работой согласуем объём с мастером.",[2000,2000,2000,2000],true),
- service("rims","Керамика новых дисков","ceramic","Наносим защитный состав на новые колёсные диски.",[8000,8000,8000,8000],true),
- service("prep","Керамика дисков с подготовкой","ceramic","Подготовим поверхность колёсных дисков перед нанесением керамического состава. Подготовка включена в стоимость.",[12000,12000,12000,12000],true),
- service("filmcare","Керамика для плёнки","film","Подготовительная полировка плёнки и нанесение керамики входят в стоимость.",[24000,24000,28000,28000],true),
- service("leather","Керамика для кожи","interior","Защитим кожаные поверхности салона керамическим составом.",[9000,9000,11000,11000],true),
- service("rain","Антидождь на все стёкла","glass","Обработаем все стёкла автомобиля водоотталкивающим составом длительного действия.",[4000,4000,5000,5000],true)
-]
-export const related:Record<string,string[]>={wash:["signature","body"],polish:["spot"],ceramic:["rims","prep","filmcare","leather","rain"],film:["filmcare"],glass:["rain"]}
+
+const active = offers.filter(item => item.enabled)
+export const services = active.map(item => {
+ const amounts = item.rates.filter((n): n is number => n !== null)
+ const price = amounts.length === 0 ? consultation :
+  amounts.length === carClasses.length && new Set(amounts).size === 1 ? money(amounts[0]) : "от " + money(Math.min(...amounts))
+ const variants = item.related.filter(id => active.some(other => other.id === id))
+ return {...item, price, variants}
+})
 export type Service=typeof services[number]
 export function estimate(service:Service,category:number){
  const amount=service.rates[category]
  return amount==null?consultation:money(amount)
 }
 export const serviceIndex=(id:string)=>services.findIndex(s=>s.id===id)
-import catalog from "./albums.json"
 type Photo={image:string;thumb:string;desc:string;service?:string}
 type Album={id:string;title:string;service?:string;photos:Photo[]}
 export const albums:Album[]=catalog
-const coverVersions:Record<string,number>={wash:2,equipment:3,glass:3,lights:3}
+const coverVersions:Record<string,number>={equipment:3,glass:3,lights:3}
 export const cover=(id:string)=>"./covers/"+id+".webp"+(coverVersions[id]?"?v="+coverVersions[id]:"")
 export const reviews=[
  ["Алексей П.","3 декабря 2026","…ребята грамотно проконсультировали, работу выполнили на высшем уровне…","Оклейка кузова"],
