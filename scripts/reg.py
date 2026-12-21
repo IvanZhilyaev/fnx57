@@ -35,7 +35,8 @@ def verify(site, host, code, booking=False):
     app = (site / "app.js").read_text(encoding="utf-8")
     robots = (site / "robots.txt").read_text(encoding="utf-8")
     require(html.count("<h1>") == 1 and 'href="tel:+79066606665"' in html, "Проверьте заголовок и телефон")
-    require("Записаться" in html and "Третья фаза в подарок" in html and "Публичный отзыв не требуется" in html, "Условия акции")
+    require("Записаться" in html and "Третья фаза в подарок" in html
+            and "Публиковать отзыв, ставить оценку или показывать скриншот не нужно." in app, "Условия акции")
     require((site / "api").exists() == booking, "Неверный пакет API")
     if booking:
         require("api/submit.php" in app and "Отправить заявку" in app, "Нет формы")

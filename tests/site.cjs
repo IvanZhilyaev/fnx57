@@ -50,4 +50,4 @@ console.log("Passed",services.length*carClasses.length,"combinations,",albums.le
 
 const publicApp=fs.readFileSync("docs/app.js","utf8")
 assert.ok(publicApp.includes("mail-config.json") && !publicApp.includes("api/submit.php"),"Проверьте режим GitHub Pages")
-assert.ok(fs.readFileSync("docs/index.html","utf8").includes("Публичный отзыв не требуется"))
+assert.ok(fs.readFileSync("docs/index.html","utf8").includes("Третья фаза в подарок"))
