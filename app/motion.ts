@@ -21,7 +21,8 @@ export function useScrollLight(root:RefObject<HTMLDivElement|null>){
    }
    for (const target of select(".service,.about,.building")){
      const beam=target.querySelector(".beam")
-     if(beam)gsap.fromTo(beam,{xPercent:-115},{xPercent:360,ease:"none",
+     // Clear the pixel offset GSAP reads from the initial CSS translateX on load.
+     if(beam)gsap.fromTo(beam,{x:0,xPercent:-115},{x:0,xPercent:target.matches(".about")?115:245,ease:"none",
        scrollTrigger:{trigger:target,start:"top 97%",end:"bottom 24%",scrub:.42}})
    }
    gsap.fromTo(select(".emblem"),{yPercent:6,scale:.91},{yPercent:-4,scale:1.04,ease:"none",

@@ -38,7 +38,7 @@ nav a:is(:hover,:focus-visible):after{transform:scaleX(1);transform-origin:left}
 .book:hover{background:#edf5ff;color:#07111d;border-color:#edf5ff}
 .hamburger{display:none}
 .hero{isolation:isolate;position:relative;overflow:hidden;background:#020305;border-bottom:1px solid #222831}
-.scene{position:absolute;width:min(93%,1674px);aspect-ratio:1860/845;right:0;top:50%;transform:translateY(-50%);pointer-events:none}
+.scene{position:absolute;overflow:hidden;width:min(93%,1674px);aspect-ratio:1860/845;right:0;top:50%;transform:translateY(-50%);pointer-events:none}
 .stage,.scene img,.scene canvas,.scene:after{position:absolute;inset:0;width:100%;height:100%}
 .stage{isolation:isolate;overflow:hidden}
 .scene canvas,.lightBloom,.reflection{mix-blend-mode:screen;pointer-events:none}
@@ -206,7 +206,7 @@ select{appearance:none;padding-right:38px;cursor:pointer}
  h1{font-size:min(12vw,4rem);margin-top:12px;margin-bottom:12px;margin-left:4.8%}
  .lead p{font-size:clamp(.97rem,3.8vw,1.15rem);line-height:1.5;max-width:480px}
  .scene{position:relative;order:2;inset:auto;transform:none;width:158%;margin:1% 0 -2% -57%;pointer-events:none;z-index:-1}
- .scene:after{background:linear-gradient(#020305,transparent 19%,transparent 84%,#020305 100%)}
+ .scene:after{background:linear-gradient(#020305,transparent 19%,transparent 84%,#020305 97%)}
  .lead .rating{order:4;align-self:center;margin:20px auto 24px}
  .rating{font-size:.88rem;gap:8px}.rating strong{font-size:1.1rem}.rating b{width:23px;height:23px;line-height:23px;font-size:17px}
  .section,#services{padding:38px 0}h2{font-size:clamp(1.54rem,6.7vw,2.15rem)}.row{gap:9px;margin-bottom:21px}
@@ -230,8 +230,10 @@ select{appearance:none;padding-right:38px;cursor:pointer}
 
 /* Studio lighting follows the scroll position. */
 .about{position:relative;overflow:hidden}
-.beam{position:absolute;inset:-55% auto -55% 0;width:42%;pointer-events:none;transform:translateX(-115%);background:linear-gradient(112deg,transparent 35%,#9accff0d 47%,#d1ebff2e 51%,#90c2ff09 55%,transparent 69%);mix-blend-mode:screen}
-.about .beam{opacity:.55}
+.beam{--light:transparent 35%,#9accff0d 47%,#d1ebff2e 51%,#90c2ff09 55%,transparent 69%;position:absolute;inset:-55% auto -55% 0;width:42%;pointer-events:none;transform:translateX(-115%);background:linear-gradient(112deg,var(--light));mix-blend-mode:screen}
+/* Skew the entire fade so both edges stay transparent even in a tall section. */
+.about .beam{inset-block:0;width:100%;opacity:.55;background:none}
+.about .beam::before{content:"";position:absolute;inset:0;transform:skewX(-22deg);background:linear-gradient(90deg,var(--light))}
 .aboutInner{position:relative}
 .reviewRail{display:flex;position:relative;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-behavior:smooth;gap:var(--gap);--count:3}
 .reviewRail:focus-visible{outline-offset:4px}
