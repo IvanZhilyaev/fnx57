@@ -47,7 +47,7 @@ import catalog from "./albums.json"
 type Photo={image:string;thumb:string;desc:string;service?:string}
 type Album={id:string;title:string;service?:string;photos:Photo[]}
 export const albums:Album[]=catalog
-const coverVersions:Record<string,number>={wash:2,equipment:3,glass:2,lights:3}
+const coverVersions:Record<string,number>={wash:2,equipment:3,glass:3,lights:3}
 export const cover=(id:string)=>"./covers/"+id+".webp"+(coverVersions[id]?"?v="+coverVersions[id]:"")
 export const reviews=[
  ["Алексей П.","3 декабря 2026","…ребята грамотно проконсультировали, работу выполнили на высшем уровне…","Оклейка кузова"],
