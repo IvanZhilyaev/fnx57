@@ -1,16 +1,16 @@
 "use client";
 import {useEffect,useRef,useState, type ReactNode} from "react";
-import {Projects,AlbumView,PriceList,Rates,Rewards} from "./sections"
-import {business} from "./business"
-import {Request} from "./request"
-import {Estimate} from "./estimate"
-import {Notices,DocumentLinks,type DocKey} from "./documents"
-import {useScrollLight} from "./motion"
-import {mountStudio} from "./studio";
+import {Projects,AlbumView,PriceList,Rates,Rewards} from "./components/Sections"
+import {business} from "./data/business"
+import {Request} from "./booking/Request"
+import {Estimate} from "./components/Estimate"
+import {Notices,DocumentLinks,type DocKey} from "./components/Documents"
+import {useScrollLight} from "./animation/scroll"
+import {mountStudio} from "./animation/studio";
 import {gsap} from "gsap";
 import {useGSAP} from "@gsap/react";
 import {MapPin, Phone, Menu, X, Star, ChevronLeft, ChevronRight, ChevronDown, List, Clock3, Navigation} from "lucide-react";
-import {cover,services,estimate,reviews,maps,vk,phone,route} from "./content";
+import {cover,services,estimate,reviews,maps,vk,phone,route} from "./data/content";
 
 const nav=[["services","Услуги"],["work","Наши работы"],["offers","Акции"],["about","О центре"],["reviews","Отзывы"],["contacts","Контакты"]];
 const blank={target:"_blank",rel:"noopener noreferrer"};

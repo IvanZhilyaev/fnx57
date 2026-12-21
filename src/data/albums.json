@@ -4,65 +4,65 @@
     "service": "film",
     "photos": [
       {
-        "image": "8.webp",
+        "image": "photos/film/front-protection.webp",
         "desc": "Защитная плёнка на передней части кузова",
-        "thumb": "thumbs/8.webp"
+        "thumb": "thumbs/film/front-protection.webp"
       },
       {
-        "image": "53.webp",
+        "image": "photos/film/bmw-hood.webp",
         "desc": "BMW · Оклейка капота",
-        "thumb": "thumbs/53.webp"
+        "thumb": "thumbs/film/bmw-hood.webp"
       },
       {
-        "image": "13.webp",
+        "image": "photos/film/edge-trim.webp",
         "desc": "Оформление кромки плёнки",
-        "thumb": "thumbs/13.webp"
+        "thumb": "thumbs/film/edge-trim.webp"
       },
       {
-        "image": "51.webp",
+        "image": "photos/film/haval-hood.webp",
         "desc": "Haval · Подгонка плёнки по краю капота",
-        "thumb": "thumbs/51.webp"
+        "thumb": "thumbs/film/haval-hood.webp"
       },
       {
-        "image": "80.webp",
+        "image": "photos/film/lada-vesta.webp",
         "desc": "LADA Vesta · Защита зон риска и керамика",
-        "thumb": "thumbs/80.webp"
+        "thumb": "thumbs/film/lada-vesta.webp"
       },
       {
-        "image": "17.webp",
+        "image": "photos/film/mercedes-hood.webp",
         "desc": "Mercedes-Benz · Раскладка плёнки на капоте",
-        "thumb": "thumbs/17.webp"
+        "thumb": "thumbs/film/mercedes-hood.webp"
       },
       {
-        "image": "18.webp",
+        "image": "photos/film/front-fender.webp",
         "desc": "Оклейка переднего крыла",
-        "thumb": "thumbs/18.webp"
+        "thumb": "thumbs/film/front-fender.webp"
       },
       {
-        "image": "photos/40.webp",
+        "image": "photos/film/front-bumper.webp",
         "desc": "Защита переднего бампера",
-        "thumb": "thumbs/40.webp"
+        "thumb": "thumbs/film/front-bumper.webp"
       },
       {
-        "image": "52.webp",
+        "image": "photos/film/mirror.webp",
         "desc": "Плёнка под боковым зеркалом",
-        "thumb": "thumbs/52.webp"
+        "thumb": "thumbs/film/mirror.webp"
       },
       {
-        "image": "photos/54.webp",
+        "image": "photos/film/window-trim.webp",
         "desc": "Работа с окантовкой бокового стекла",
         "service": "chrome",
-        "thumb": "thumbs/54.webp"
+        "thumb": "thumbs/film/window-trim.webp"
       },
       {
-        "image": "photos/39.webp",
+        "image": "photos/film/tailgate.webp",
         "desc": "Оклейка задней двери багажника",
-        "thumb": "thumbs/39.webp"
+        "thumb": "thumbs/film/tailgate.webp"
       },
       {
-        "image": "62.webp",
+        "image": "photos/film/door.webp",
         "desc": "Подгонка плёнки вдоль двери",
-        "thumb": "thumbs/62.webp"
+        "thumb": "thumbs/film/door.webp"
       }
     ],
     "id": "film"
@@ -72,40 +72,40 @@
     "service": "polish",
     "photos": [
       {
-        "image": "24.webp",
+        "image": "photos/polish/bodywork.webp",
         "desc": "Обработка кузова полировальной машинкой",
-        "thumb": "thumbs/24.webp"
+        "thumb": "thumbs/polish/bodywork.webp"
       },
       {
-        "image": "47.webp",
+        "image": "photos/polish/edge.webp",
         "desc": "Полировка вдоль кромки детали",
-        "thumb": "thumbs/47.webp"
+        "thumb": "thumbs/polish/edge.webp"
       },
       {
-        "image": "headlights.svg",
+        "image": "photos/polish/headlights.svg",
         "desc": "Toyota · Фара до и после полировки",
         "service": "lights",
-        "thumb": "thumbs/headlights.webp"
+        "thumb": "thumbs/polish/headlights.webp"
       },
       {
-        "image": "46.webp",
+        "image": "photos/polish/hood.webp",
         "desc": "Машинная полировка капота",
-        "thumb": "thumbs/46.webp"
+        "thumb": "thumbs/polish/hood.webp"
       },
       {
-        "image": "photos/48.webp",
+        "image": "photos/polish/door.webp",
         "desc": "Полировка двери с защитой окантовки",
-        "thumb": "thumbs/48.webp"
+        "thumb": "thumbs/polish/door.webp"
       },
       {
-        "image": "photos/44.webp",
+        "image": "photos/polish/rear-fender.webp",
         "desc": "Обработка заднего крыла",
-        "thumb": "thumbs/44.webp"
+        "thumb": "thumbs/polish/rear-fender.webp"
       },
       {
-        "image": "photos/50.webp",
+        "image": "photos/polish/preparation.webp",
         "desc": "Подготовка к полировке двери",
-        "thumb": "thumbs/50.webp"
+        "thumb": "thumbs/polish/preparation.webp"
       }
     ],
     "id": "polish"
@@ -115,45 +115,45 @@
     "service": "interior",
     "photos": [
       {
-        "image": "4.webp",
+        "image": "photos/interior/bmw-before-after.webp",
         "desc": "BMW · Салон до и после химчистки",
-        "thumb": "thumbs/4.webp"
+        "thumb": "thumbs/interior/bmw-before-after.webp"
       },
       {
-        "image": "27.webp",
+        "image": "photos/interior/sport-seat.webp",
         "desc": "Очистка обивки спортивного сиденья",
-        "thumb": "thumbs/27.webp"
+        "thumb": "thumbs/interior/sport-seat.webp"
       },
       {
-        "image": "26.webp",
+        "image": "photos/interior/console.webp",
         "desc": "Уход за центральной консолью",
-        "thumb": "thumbs/26.webp"
+        "thumb": "thumbs/interior/console.webp"
       },
       {
-        "image": "6.webp",
+        "image": "photos/interior/bmw-leather.webp",
         "desc": "BMW · Кожаные сиденья после ухода",
-        "thumb": "thumbs/6.webp"
+        "thumb": "thumbs/interior/bmw-leather.webp"
       },
       {
-        "image": "photos/12.webp",
+        "image": "photos/interior/upholstery.webp",
         "desc": "Очистка светлой обивки щёткой",
-        "thumb": "thumbs/12.webp"
+        "thumb": "thumbs/interior/upholstery.webp"
       },
       {
-        "image": "14.webp",
+        "image": "photos/interior/trim.webp",
         "desc": "Уход за деталями салона",
-        "thumb": "thumbs/14.webp"
+        "thumb": "thumbs/interior/trim.webp"
       },
       {
-        "image": "photos/63.webp",
+        "image": "photos/interior/ozone.webp",
         "desc": "Озонация салона",
         "service": "ozone",
-        "thumb": "thumbs/63.webp"
+        "thumb": "thumbs/interior/ozone.webp"
       },
       {
-        "image": "photos/60.webp",
+        "image": "photos/interior/seat.webp",
         "desc": "Сиденье после обработки",
-        "thumb": "thumbs/60.webp"
+        "thumb": "thumbs/interior/seat.webp"
       }
     ],
     "id": "interior"
@@ -163,34 +163,34 @@
     "service": "sound",
     "photos": [
       {
-        "image": "19.webp",
+        "image": "photos/sound/door-lining.webp",
         "desc": "Шумоизоляция двери под обшивкой",
-        "thumb": "thumbs/19.webp"
+        "thumb": "thumbs/sound/door-lining.webp"
       },
       {
-        "image": "41.webp",
+        "image": "photos/sound/inner-panel.webp",
         "desc": "Внутренняя поверхность двери",
-        "thumb": "thumbs/41.webp"
+        "thumb": "thumbs/sound/inner-panel.webp"
       },
       {
-        "image": "28.webp",
+        "image": "photos/sound/door-trim.webp",
         "desc": "Обработка дверной панели и обшивки",
-        "thumb": "thumbs/28.webp"
+        "thumb": "thumbs/sound/door-trim.webp"
       },
       {
-        "image": "43.webp",
+        "image": "photos/sound/installation.webp",
         "desc": "Монтаж изоляции на дверь",
-        "thumb": "thumbs/43.webp"
+        "thumb": "thumbs/sound/installation.webp"
       },
       {
-        "image": "photos/45.webp",
+        "image": "photos/sound/floor.webp",
         "desc": "Изоляция пола и задней части салона",
-        "thumb": "thumbs/45.webp"
+        "thumb": "thumbs/sound/floor.webp"
       },
       {
-        "image": "photos/78.webp",
+        "image": "photos/sound/vibration-damping.webp",
         "desc": "Виброизоляция внутренней панели двери",
-        "thumb": "thumbs/78.webp"
+        "thumb": "thumbs/sound/vibration-damping.webp"
       }
     ],
     "id": "sound"
@@ -199,55 +199,55 @@
     "title": "Уход за кузовом",
     "photos": [
       {
-        "image": "bmw-x6m.webp",
+        "image": "photos/body/bmw-x6m.webp",
         "desc": "BMW X6 M · Матовый кузов",
-        "thumb": "thumbs/bmw-x6m.webp"
+        "thumb": "thumbs/body/bmw-x6m.webp"
       },
       {
-        "image": "15.webp",
+        "image": "photos/body/mercedes-g-class.webp",
         "desc": "Mercedes-Benz G-Класс · Кузов после ухода",
-        "thumb": "thumbs/15.webp"
+        "thumb": "thumbs/body/mercedes-g-class.webp"
       },
       {
-        "image": "49.webp",
+        "image": "photos/body/paint-protection.webp",
         "desc": "Нанесение защитного состава",
         "service": "ceramic",
-        "thumb": "thumbs/49.webp"
+        "thumb": "thumbs/body/paint-protection.webp"
       },
       {
-        "image": "79.webp",
+        "image": "photos/body/mercedes-finish.webp",
         "desc": "Mercedes-Benz · Блеск чёрного лака",
-        "thumb": "thumbs/79.webp"
+        "thumb": "thumbs/body/mercedes-finish.webp"
       },
       {
-        "image": "photos/ramFront.webp",
+        "image": "photos/body/ram-front.webp",
         "desc": "RAM TRX · Кузов после ухода",
-        "thumb": "thumbs/ramFront.webp"
+        "thumb": "thumbs/body/ram-front.webp"
       },
       {
-        "image": "photos/ramBack.webp",
+        "image": "photos/body/ram-rear.webp",
         "desc": "RAM TRX · Заднее крыло и борт",
-        "thumb": "thumbs/ramBack.webp"
+        "thumb": "thumbs/body/ram-rear.webp"
       },
       {
-        "image": "photos/9.webp",
+        "image": "photos/body/audi-engine.webp",
         "desc": "Audi · Моторный отсек",
-        "thumb": "thumbs/9.webp"
+        "thumb": "thumbs/body/audi-engine.webp"
       },
       {
-        "image": "7.webp",
+        "image": "photos/body/mercedes-fender.webp",
         "desc": "Mercedes-Benz G-Класс · Переднее крыло",
-        "thumb": "thumbs/7.webp"
+        "thumb": "thumbs/body/mercedes-fender.webp"
       },
       {
-        "image": "photos/5.webp",
+        "image": "photos/body/bmw-white.webp",
         "desc": "BMW · Белый глянец",
-        "thumb": "thumbs/5.webp"
+        "thumb": "thumbs/body/bmw-white.webp"
       },
       {
-        "image": "photos/81.webp",
+        "image": "photos/body/finished-car.webp",
         "desc": "Кузов после ухода в центре",
-        "thumb": "thumbs/81.webp"
+        "thumb": "thumbs/body/finished-car.webp"
       }
     ],
     "id": "body"

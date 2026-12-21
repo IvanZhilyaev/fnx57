@@ -13,7 +13,7 @@ import webbrowser
 from PIL import Image, ImageOps, ImageTk
 
 ROOT = Path(__file__).resolve().parents[1]
-CATALOG = "app/albums.json"
+CATALOG = "src/data/albums.json"
 PENDING = ROOT / ".git" / "fnx-gallery-pending"
 SITE = "https://ivanzhilyaev.github.io/fnx57/#work"
 REMOTE = "https://github.com/ivanzhilyaev/fnx57"
@@ -51,7 +51,7 @@ def prepare(path):
 
 def check_repo():
     if run("git", "branch", "--show-current") != "main":
-        raise RuntimeError("Откройте ветку main в проекте fnx57.")
+        raise RuntimeError("Откройте ветку main в проекте FNX57.")
     for extra in [[], ["--push"]]:
         url = run("git", "remote", "get-url", *extra, "origin").lower().removesuffix(".git")
         if url != REMOTE:
@@ -84,7 +84,7 @@ def publish(album_id, items):
     for (name, full, thumb), caption in items:
         if len(caption) > 100:
             raise ValueError("Сократите описание до 100 символов.")
-        photo = {"image": "photos/" + name, "thumb": "thumbs/" + name, "desc": caption.strip() or album["title"]}
+        photo = {"image": f"photos/{album_id}/{name}", "thumb": f"thumbs/{album_id}/{name}", "desc": caption.strip() or album["title"]}
         if photo["image"] in seen:
             raise ValueError("В этой категории уже есть выбранная фотография. Проверьте повторы.")
         seen.add(photo["image"])
@@ -104,12 +104,13 @@ def publish(album_id, items):
     staged = False
     try:
         for rel, data in assets.items():
+            (ROOT / rel).parent.mkdir(parents=True, exist_ok=True)
             with (ROOT / rel).open("xb") as f:
                 created.append(rel)
                 f.write(data)
         (ROOT / CATALOG).write_bytes((json.dumps(albums, ensure_ascii=False, indent=2) + "\n").encode())
-        run("node", "build.cjs")
-        run("node", "scripts/check.cjs")
+        run("node", "scripts/build.cjs")
+        run("node", "tests/site.cjs")
         if run("git", "diff", "--name-only", "--", "docs/style.css", "docs/phoenix.js"):
             raise RuntimeError("Сборка изменила посторонние файлы. Проверьте версию Node.js и зависимости.")
         run("git", "add", "--", *paths)

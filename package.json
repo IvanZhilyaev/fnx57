@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "node build.cjs",
-    "test": "node scripts/check.cjs"
+    "build": "node scripts/build.cjs",
+    "test": "node tests/site.cjs"
   },
   "engines": {"node": ">=22"},
   "dependencies": {

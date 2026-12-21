@@ -1,6 +1,6 @@
 import {useState} from "react"
 import {ArrowDownRight,Calculator,CalendarDays,ChevronDown} from "lucide-react"
-import {carClasses,services,estimate,consultation,classDetails} from "./content"
+import {carClasses,services,estimate,consultation,classDetails} from "../data/content"
 
 // Side profiles share the same baseline and axles.
 const shapes={

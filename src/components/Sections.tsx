@@ -2,7 +2,7 @@ import {useState,useRef,useEffect} from "react"
 import {ChevronLeft,ChevronRight,ArrowUpRight,Images,Gift,Star} from "lucide-react"
 import {gsap} from "gsap"
 import {useGSAP} from "@gsap/react"
-import {cover,albums,serviceIndex,services,estimate,carClasses,classDetails,related,type Service} from "./content"
+import {cover,albums,serviceIndex,services,estimate,carClasses,classDetails,related,type Service} from "../data/content"
 
 const countPhotos=(n:number)=>n+" фото"
 

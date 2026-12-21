@@ -1,5 +1,5 @@
 const fs=require('node:fs'),assert=require('node:assert/strict')
-const built=require("esbuild").buildSync({stdin:{contents:'export * from "./app/content";export {draftURL} from "./app/mail"',resolveDir:process.cwd()},bundle:true,format:'cjs',platform:'node',jsx:'automatic',write:false}).outputFiles[0].text
+const built=require("esbuild").buildSync({stdin:{contents:'export * from "./src/data/content";export {draftURL} from "./src/booking/MailPreview"',resolveDir:process.cwd()},bundle:true,format:'cjs',platform:'node',jsx:'automatic',write:false}).outputFiles[0].text
 const dummy={exports:{}}
 new Function('module','exports','require',built)(dummy,dummy.exports,require)
 const {services,carClasses,estimate,consultation,albums,related,serviceIndex,draftURL}=dummy.exports
@@ -20,6 +20,8 @@ for(const a of albums){
  assert.equal(new Set(a.photos.map(p=>p.image)).size,a.photos.length)
 }
 for(const a of albums)for(const p of a.photos){
+ assert.ok(p.image.startsWith("photos/"+a.id+"/"),p.image)
+ assert.ok(p.thumb.startsWith("thumbs/"+a.id+"/"),p.thumb)
  assert.ok(fs.existsSync("docs/"+p.image),p.image)
  assert.ok(fs.existsSync("docs/"+p.thumb),p.thumb)
  assert.ok(p.desc.trim())

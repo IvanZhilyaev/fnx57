@@ -1,10 +1,10 @@
 import {useState,useRef,useEffect,type FormEvent} from "react"
 import {ChevronDown,ChevronRight,ChevronLeft,CarFront,Pencil} from "lucide-react"
-import {carClasses,services,estimate,classDetails} from "./content"
-import {MailPreview} from "./mail"
-import {cars} from "./cars"
-import {CarSearch} from "./carSearch"
-import type {ShowDoc} from "./documents"
+import {carClasses,services,estimate,classDetails} from "../data/content"
+import {MailPreview} from "./MailPreview"
+import {cars} from "../data/cars"
+import {CarSearch} from "./CarSearch"
+import type {ShowDoc} from "../components/Documents"
 const other="__other"
 const brands=Object.keys(cars)
 const currentYear=new Date().getFullYear()

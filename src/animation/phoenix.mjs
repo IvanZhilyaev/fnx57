@@ -1,4 +1,4 @@
-import mark from "../docs/favicon.svg"
+import mark from "../../docs/favicon.svg"
 import * as T from "three";
 import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";

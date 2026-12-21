@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from "react"
 import {X,ShieldCheck} from "lucide-react"
-import {business,registration} from "./business"
-import {phone,vk} from "./content"
+import {business,registration} from "../data/business"
+import {phone,vk} from "../data/content"
 
 const contacts="Адрес центра для личных обращений — "+business.center+". "+business.hours+". Телефон по вопросам обслуживания и персональных данных +7 (906) 660-66-65."
 const documents={
