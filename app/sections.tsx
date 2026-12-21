@@ -79,9 +79,9 @@ export function AlbumView({album,book}:{album:number;book:(i:number)=>void}){
    }}>
    <img key={photo} className="zoom" width={1260} height={920} draggable={false} src={"./"+current.image} alt={current.desc}/>
   </div>
-  <div className="caption">
+  <div className="photoNav">
    <button className="circle" onClick={()=>shift(-1)} aria-label="Предыдущее фото"><ChevronLeft/></button>
-   <div aria-live="polite" aria-atomic="true"><small>{photo+1} / {photos.length}</small>{current.desc}</div>
+   <span className="photoCount" aria-live="polite" aria-atomic="true"><b>{photo+1}</b> / {photos.length}</span>
    <button className="circle" onClick={()=>shift(1)} aria-label="Следующее фото"><ChevronRight/></button>
   </div>
   <div className="albumBottom">

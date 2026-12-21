@@ -82,9 +82,9 @@ def publish(album_id, items):
     assets = {}
     seen = {p["image"] for p in album["photos"]}
     for (name, full, thumb), caption in items:
-        if not caption.strip() or len(caption) > 100:
-            raise ValueError("Для каждого снимка введите подпись до 100 символов.")
-        photo = {"image": "photos/" + name, "thumb": "thumbs/" + name, "desc": caption.strip()}
+        if len(caption) > 100:
+            raise ValueError("Сократите описание до 100 символов.")
+        photo = {"image": "photos/" + name, "thumb": "thumbs/" + name, "desc": caption.strip() or album["title"]}
         if photo["image"] in seen:
             raise ValueError("В этой категории уже есть выбранная фотография. Проверьте повторы.")
         seen.add(photo["image"])
@@ -140,7 +140,7 @@ def main():
     wrap.pack(fill="both", expand=True)
     titles = {a["title"]: a["id"] for a in read_albums()}
     ttk.Label(wrap, text="Добавить работы", font=("Segoe UI", 21, "bold")).pack(anchor="w")
-    ttk.Label(wrap, text="Выберите альбом и подпишите кадры. Новые фото появятся в начале альбома.", wraplength=570).pack(anchor="w", pady=(3, 14))
+    ttk.Label(wrap, text="Выберите альбом и фото. Описание для экранного диктора можно оставить пустым.", wraplength=570).pack(anchor="w", pady=(3, 14))
     top = ttk.Frame(wrap)
     top.pack(fill="x")
     category = ttk.Combobox(top, state="readonly", values=list(titles), width=26)
@@ -188,14 +188,6 @@ def main():
         row[0].destroy()
         refresh()
 
-    def change_album(event):
-        for _, _, entry, _ in rows:
-            if entry.get() in titles:
-                entry.delete(0, tk.END)
-                entry.insert(0, category.get())
-
-    category.bind("<<ComboboxSelected>>", change_album)
-
     def choose():
         paths = filedialog.askopenfilenames(title="Выберите фото", filetypes=[("Фотографии", "*.jpg *.jpeg *.png *.webp")])
         for path in paths:
@@ -215,7 +207,7 @@ def main():
                 center.pack(side="left", fill="x", expand=True, padx=10)
                 ttk.Label(center, text=Path(path).name, width=35, font=("Segoe UI", 9)).pack(anchor="w")
                 entry = ttk.Entry(center)
-                entry.insert(0, category.get())
+                ttk.Label(center, text="Описание для экранного диктора (по желанию)", font=("Segoe UI", 9)).pack(anchor="w")
                 entry.pack(fill="x", ipady=4)
                 row = (frame, asset, entry, remove)
                 rows.append(row)
@@ -248,11 +240,11 @@ def main():
         retry = PENDING.exists()
         items = [(asset, entry.get().strip()) for _, asset, entry, _ in rows]
         album_id = titles[category.get()]
-        if not retry and any(not caption or len(caption)>100 for _, caption in items):
-            messagebox.showwarning("Подписи", "Каждому снимку нужна подпись от 1 до 100 символов.")
+        if not retry and any(len(caption)>100 for _, caption in items):
+            messagebox.showwarning("Описание", "Сократите описание до 100 символов.")
             return
         question = ("Отправить сохранённые фотографии на GitHub?" if retry else
-                    f"Опубликовать {len(items)} фото в альбоме «{category.get()}»?") + "\n\nСнимки и подписи станут общедоступны на сайте и в истории GitHub. Проверьте разрешение на публикацию, лица и номера."
+                    f"Опубликовать {len(items)} фото в альбоме «{category.get()}»?") + "\n\nСнимки и их описания станут общедоступны на сайте и в истории GitHub. Проверьте разрешение на публикацию, лица и номера."
         if not messagebox.askyesno("Феникс", question, default="no"):
             return
         busy = True
