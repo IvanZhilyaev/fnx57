@@ -1,5 +1,7 @@
 "use client";
 import {useEffect,useRef,useState, type ReactNode} from "react";
+import {Projects,AlbumView,PriceList,Rates,Rewards} from "./sections"
+import {business} from "./business"
 import {Request} from "./request"
 import {Estimate} from "./estimate"
 import {Notices,DocumentLinks,type DocKey} from "./documents"
@@ -7,29 +9,15 @@ import {useScrollLight} from "./motion"
 import {mountStudio} from "./studio";
 import {gsap} from "gsap";
 import {useGSAP} from "@gsap/react";
-import {CalendarDays, MapPin, Phone, Menu, X, Star, ChevronLeft, ChevronRight, ChevronDown, List, Clock3, Navigation, Maximize2} from "lucide-react";
-import {services,works,reviews,maps,vk,phone,route} from "./content";
+import {MapPin, Phone, Menu, X, Star, ChevronLeft, ChevronRight, ChevronDown, List, Clock3, Navigation} from "lucide-react";
+import {services,estimate,reviews,maps,vk,phone,route} from "./content";
 
-const nav=[["services","Услуги"],["work","Наши работы"],["about","О центре"],["reviews","Отзывы"],["contacts","Контакты"]];
+const nav=[["services","Услуги"],["work","Наши работы"],["offers","Акции"],["about","О центре"],["reviews","Отзывы"],["contacts","Контакты"]];
 const blank={target:"_blank",rel:"noopener noreferrer"};
 if(typeof window!=="undefined")gsap.registerPlugin(useGSAP)
 
-const workImage=(image:number|string)=>typeof image==="number"?`./${image}.webp`:`./${image}`
-
-function WorkPhoto({photo}:{photo:number}){
- const panel=useRef<HTMLDivElement>(null)
- const item=works[photo]
- useGSAP(()=>{
-   const mm=gsap.matchMedia()
-   mm.add("(prefers-reduced-motion: no-preference)",()=>{
-     gsap.from(".zoom",{autoAlpha:.4,scale:.99,duration:.28,ease:"power2.out",clearProps:"transform,opacity,visibility"})
-   },panel)
-   return ()=>mm.revert()
- },{scope:panel,dependencies:[photo],revertOnUpdate:true})
- return <div ref={panel}><img className="zoom" width={1260} height={920} src={workImage(item.image)} alt={item.desc}/></div>
-}
 function Logo(){
- return <a className="logo" href="#home" aria-label="Феникс, главная"><img src="./favicon.svg" alt="" width="43" height="62"/><span>Феникс<small>Детейлинг-центр</small></span></a>
+ return <a className="logo" href="#home" aria-label="Феникс, главная"><img src="./favicon.svg?v=mono1" alt="" width="43" height="62"/><span>Феникс<small>Детейлинг-центр</small></span></a>
 }
 function Stars(){
  return <span aria-label="5 звёзд" role="img" className="stars">{[1,2,3,4,5].map(i=><Star key={i} size={17} fill="currentColor" strokeWidth={1} aria-hidden/>)}</span>
@@ -91,7 +79,7 @@ function Studio({paused}:{paused:boolean}){
  },{scope:root})
  return <div className="scene" ref={root}>
    <div className="stage">
-    <img fetchPriority="high" src="./x6m-studio.webp" alt="Серебристый BMW X6 M с табличкой «Феникс» в студийном свете" width={1860} height={845}/>
+    <img fetchPriority="high" src="./ram-studio.webp" alt="Зелёный RAM 1500 TRX с табличкой «Феникс» в студийном свете" width={1860} height={845}/>
     <canvas aria-hidden="true"/>
     <div className="lightBloom" aria-hidden="true"/>
     <div className="reflection" aria-hidden="true"><div className="softbox"/></div>
@@ -105,7 +93,7 @@ function loadPhoenix(){
  const host=window as PhoenixWindow
  if(host.mountPhoenix)return Promise.resolve(host.mountPhoenix)
  if(!host.phoenixLoader)host.phoenixLoader=new Promise<PhoenixMount>((resolve,reject)=>{
-  const script=document.createElement("script");script.src="./phoenix.js"
+  const script=document.createElement("script");script.src="./phoenix.js?v=mono1"
   script.onload=()=>host.mountPhoenix?resolve(host.mountPhoenix):reject()
   script.onerror=()=>{host.phoenixLoader=undefined;reject()}
   document.head.appendChild(script)
@@ -125,7 +113,7 @@ function Phoenix({paused}:{paused:boolean}){
    observer.observe(el)
    return ()=>{active=false;observer.disconnect();cleanup?.()}
  },[])
- return <div ref={wrap} className="phoenix" data-paused={paused} aria-hidden><img src="./favicon.svg" width="215" height="310" alt=""/></div>
+ return <div ref={wrap} className="phoenix" data-paused={paused} aria-hidden><img src="./favicon.svg?v=mono1" width="215" height="310" alt=""/></div>
 }
 function Testimonials(){
  const track=useRef<HTMLDivElement>(null)
@@ -166,7 +154,7 @@ export default function Home(){
  useScrollLight(root)
  const [doc,setDoc]=useState<DocKey|null>(null)
  const [category,setCategory]=useState<number>()
- const [menu,setMenu]=useState(false),[mode,setMode]=useState(""),[index,setIndex]=useState(-1),[photo,setPhoto]=useState(0)
+ const [menu,setMenu]=useState(false),[mode,setMode]=useState(""),[index,setIndex]=useState(-1)
  const [reducedMotion,setReducedMotion]=useState(true)
  useEffect(()=>{
    const reduced=window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -175,7 +163,6 @@ export default function Home(){
    reduced.addEventListener("change",sync)
    return ()=>reduced.removeEventListener("change",sync)
  },[])
- const gallery=useRef<HTMLDivElement>(null)
  const hero=useRef<HTMLElement>(null)
  useGSAP(()=>{
    const mm=gsap.matchMedia()
@@ -189,21 +176,14 @@ export default function Home(){
  },{scope:hero})
  const close=()=>setMode("")
  const open=(m:string,i=-1,carClass?:number)=>{setMenu(false);setIndex(i);setCategory(carClass);setMode(m)}
- const shift=(d:number)=>setPhoto(p=>(p+d+works.length)%works.length)
- const slide=(n:number)=>{
-  const el=gallery.current!,max=el.scrollWidth-el.clientWidth
-  const x=el.scrollLeft
-  el.scrollTo({left:n>0&&x>=max-2?0:n<0&&x<=2?max:x+n*((el.children[1] as HTMLElement).offsetLeft-(el.children[0] as HTMLElement).offsetLeft)})
- }
  useEffect(()=>{
    const keys=(e:KeyboardEvent)=>{
     if(e.key==="Escape")setMenu(false)
-    if(mode==="gallery"&&["ArrowRight","ArrowLeft"].includes(e.key))shift(e.key==="ArrowRight"?1:-1)
    }
    window.addEventListener("keydown",keys)
    return ()=>window.removeEventListener("keydown",keys)
  },[mode])
- const s=services[index],w=works[photo]
+ const s=services[index]
  return <div id="home" ref={root} data-still={reducedMotion}>
  <a href="#main" className="skip">Перейти к содержанию</a>
  <header><div className="wrap top">
@@ -220,7 +200,7 @@ export default function Home(){
   <div className="wrap lead">
    <a className="location" href="#contacts"><MapPin size={19}/>Орёл, ул. Весёлая, 2Б</a>
    <h1><span><span>Детейлинг</span></span> <span><span>в Орле</span></span></h1>
-   <p>Полировка, керамика и защитная плёнка. <br/>Бережный уход за кузовом и салоном.</p>
+   <p>Оклейка кузова защитной плёнкой. <br/>Полировка, керамика и уход за салоном.</p>
    <Rating/>
   </div>
   </div>
@@ -229,7 +209,7 @@ export default function Home(){
  <Notices doc={doc} show={setDoc} close={()=>setDoc(null)}/>
  <section className="section wrap" id="services">
  <div className="row"><h2>Наши услуги</h2><button className="priceLink" onClick={()=>open("prices")}><List size={20}/>Весь прайс</button></div>
- <div className="services">{services.slice(0,6).map((item,i)=><button className="service" key={item.name}
+ <div className="services">{services.map((item,i)=>item.extra?null:<button className="service" key={item.name}
  onPointerMove={event=>{
   if(event.pointerType!=="mouse"||reducedMotion)return
   const el=event.currentTarget,rect=el.getBoundingClientRect()
@@ -240,11 +220,10 @@ export default function Home(){
  <img loading="lazy" src={"./"+item.image+".webp"} alt="" width={700} height={480}/>
  <i className="beam" aria-hidden="true"/><span className="label"><strong>{item.name}</strong><span>{item.price}</span></span><span className="circle"><ChevronRight size={19} aria-hidden/></span>
  </button>)}</div>
- <p className="note">Цены ориентировочные. Точную стоимость уточняйте при записи.</p>
+ <p className="note">Цена зависит от класса автомобиля. При сильном загрязнении возможна доплата по согласованию.</p>
  </section>
- <section className="section wrap" id="work">
- <div className="row"><h2>Наши работы</h2><div className="arrows"><button className="circle" aria-label="Предыдущая работа" onClick={()=>slide(-1)}><ChevronLeft/></button><button className="circle" aria-label="Следующая работа" onClick={()=>slide(1)}><ChevronRight/></button></div></div>
- <div className="gallery" ref={gallery}>{works.map((item,i)=><button key={item.image} onClick={()=>{setPhoto(i);open("gallery")}}><span className="frame"><img src={workImage(item.image)} loading="lazy" width={1200} height={1100} alt=""/><Maximize2 size={21} aria-hidden/></span><strong>{item.title}</strong>{item.desc}</button>)}</div></section>
+ <Projects choose={i=>open("gallery",i)}/>
+ <Rewards show={i=>open("reward",i)}/>
  <section className="about" id="about"><i className="beam" aria-hidden="true"/><div className="wrap aboutInner"><div><h2>Детейлинг в «Фениксе»</h2><p>Кому-то важно сохранить заводской лак на новом автомобиле. Кто-то хочет убрать следы прошлых моек или вернуть мягкость кожаным сиденьям.</p><p>Приезжайте на Весёлую, 2Б. Покажите мастеру, что вас беспокоит, и вместе подберите уход. В зоне ожидания есть кофе и Wi-Fi.</p><button className="btn" onClick={()=>open("request")}>Оставить заявку</button></div><div className="emblem"><Phoenix paused={reducedMotion||!!mode||!!doc}/></div></div></section>
  <Testimonials/>
  <section className="section wrap contact" id="contacts"><div><h2>Контакты</h2>
@@ -252,13 +231,24 @@ export default function Home(){
  <div className="actions"><a className="btn" href={route} {...blank}><Navigation size={19}/>Построить маршрут</a><a className="btn outline" href={vk} {...blank}>ВКонтакте</a></div>
  </div><a className="building" href={maps} {...blank}><img src="./30.webp" width={1200} height={600} loading="lazy" alt="Въезд в боксы «Феникса», открыть на Яндекс Картах"/><i className="beam" aria-hidden="true"/></a></section>
  </main>
- <footer><div className="wrap"><Logo/><a href="#home">Наверх</a></div><DocumentLinks show={setDoc}/></footer>
- {mode&&<Modal close={close} key={mode} wide={mode==="gallery"}>
+ <footer><div className="wrap"><Logo/><a href="#home">Наверх</a></div><div className="wrap identity"><strong>{business.name}</strong><span>ИНН {business.inn}</span><span>ОГРНИП {business.ogrnip}</span></div><DocumentLinks show={setDoc}/></footer>
+ {mode&&<Modal close={close} key={mode+index} wide={mode==="gallery"}>
  {mode==="request"&&<Request show={setDoc} selected={index} category={category} close={close}/>}
- {mode==="prices"&&<div className="pad"><h2 id="modalName">Прайс-лист</h2><p>Цены ориентировочные и зависят от класса автомобиля и состояния поверхностей.</p>{services.map((item,i)=><button className="line" key={item.name} onClick={()=>open("detail",i)}>{item.name}<span>{item.price}</span><ChevronRight size={17}/></button>)}</div>}
- {mode==="detail"&&<><img className="detailPhoto" src={"./"+s.image+".webp"} alt={s.name} width={680} height={310}/><div className="pad"><h2 id="modalName">{s.name}</h2><strong className="cost">{s.price}</strong><p>{s.desc}</p><button className="btn" onClick={()=>open("request",index)}>Оставить заявку</button><button className="plain" onClick={()=>open("prices")}>Весь прайс</button></div></>}
- {mode==="gallery"&&<><WorkPhoto photo={photo}/><div className="caption"><button className="circle" onClick={()=>shift(-1)} aria-label="Предыдущее фото"><ChevronLeft/></button><div id="modalName" aria-live="polite"><strong>{w.title}</strong>{w.desc}</div><button className="circle" onClick={()=>shift(1)} aria-label="Следующее фото"><ChevronRight/></button></div>
- <div className="workAction"><button className="btn" onClick={()=>open("request",w.s)}><CalendarDays size={18} aria-hidden/>Оставить заявку</button></div></>}
+ {mode==="prices"&&<PriceList initial={category} detail={(i,c)=>open("detail",i,c)}/>}
+ {mode==="detail"&&<><img className="detailPhoto" src={"./"+s.image+".webp"} alt={s.name} width={680} height={310}/><div className="pad"><h2 id="modalName">{s.name}</h2><strong className="cost">{category==null?s.price:estimate(s,category)+" · "+(category+1)+" класс"}</strong><p>{s.desc}</p><Rates item={s} detail={i=>open("detail",i,category)}/><button className="btn" onClick={()=>open("request",index,category)}>Оставить заявку</button><button className="plain" onClick={()=>open("prices",-1,category)}>Весь прайс</button></div></>}
+ {mode==="gallery"&&<AlbumView album={index} book={i=>open("request",i)}/>}
+ {mode==="reward"&&<div className="pad promo">
+  {index===0?<><h2 id="modalName">Сертификат за друга</h2>
+   <p>Порекомендуйте «Феникс» другу. При записи на оклейку пусть он сообщит мастеру, кто посоветовал наш центр.</p>
+   <p>Подходит любая оклейка. После выполнения работ вы получите бессрочный сертификат на услуги детейлинга номиналом 3 000, 4 000 или 5 000 ₽. Свой номинал уточните у мастера.</p>
+   <button className="btn" onClick={()=>open("detail",0)}>Об оклейке</button>
+  </>:<><h2 id="modalName">Третья фаза в подарок</h2>
+   <p>После визита оставьте честный отзыв на одной из площадок. В подарок нанесём защитный состав на кузов после мойки. Оценка может быть любой.</p>
+   <p>До мойки уточните у мастера сроки и порядок получения подарка.</p>
+   <div className="platforms"><a className="ink" href={maps+"reviews/"} {...blank}>Яндекс Карты</a><a className="ink" href={vk} {...blank}>ВКонтакте</a><span>Авито</span></div>
+  </>}
+  <a className="plain" href={phone}>Уточнить условия по телефону</a>
+ </div>}
  </Modal>}
  </div>
 }

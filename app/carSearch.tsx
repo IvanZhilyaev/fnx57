@@ -9,7 +9,7 @@ const aliases:Record<string,string>={
  Infiniti:"инфинити",JAC:"джак",Jaguar:"ягуар",Jaecoo:"джейку",Jetour:"джетур",Kia:"киа кия",
  LADA:"лада ваз автоваз","Land Rover":"лендровер лэндровер",Lexus:"лексус","Li Auto":"лисян лиавто",
  Mazda:"мазда","Mercedes-Benz":"мерседес мерс мерседесбенц бенц",Mitsubishi:"митсубиси мицубиси митсубиши",
- Nissan:"ниссан",OMODA:"омода",Opel:"опель",Peugeot:"пежо",Porsche:"порше порш",Renault:"рено",
+ Nissan:"ниссан",OMODA:"омода",Opel:"опель",Peugeot:"пежо",Porsche:"порше порш",RAM:"рам рэм додж рам","1500 TRX":"трх трэкс тиарикс",Renault:"рено",
  Škoda:"шкода",Solaris:"солярис",Subaru:"субару",Suzuki:"сузуки",Tank:"танк",Tesla:"тесла",
  Toyota:"тойота тоёта",Volkswagen:"фольксваген фольцваген фолькс vw",Volvo:"вольво",Zeekr:"зикр",
  ГАЗ:"gaz",Москвич:"moskvich",УАЗ:"uaz",

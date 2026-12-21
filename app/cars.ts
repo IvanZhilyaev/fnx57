@@ -364,6 +364,7 @@ const catalog:Record<string,Record<string,Generation[]>>={
   "Panamera":[["III",2023], ["II",2016,2023], ["I",2009,2016]],
   "Taycan":[["I",2019]],
  },
+ "RAM":{"1500 TRX":[["DT",2020,2024]],"1500":[["DT",2018],["DS",2008,2024]]},
  "Renault":{
   "Logan":[["III",2020], ["II",2012,2022], ["I",2004,2016]],
   "Sandero":[["III",2020], ["II",2012,2022], ["I",2007,2014]],

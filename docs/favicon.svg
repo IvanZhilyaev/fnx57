@@ -1,12 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="82 20 278 400">
-<defs><linearGradient id="g0" x2="0" y2="1"><stop stop-color="#0474d8"/><stop offset="1" stop-color="#56dcff"/></linearGradient><linearGradient id="g1" x2="1" y2="1"><stop stop-color="#1183d5"/><stop offset="1" stop-color="#9cecff"/></linearGradient><linearGradient id="g2" x2="0" y2="0"><stop stop-color="#076bca"/><stop offset="1" stop-color="#7ee1ff"/></linearGradient><linearGradient id="g3" x2="1" y2="1"><stop stop-color="#89e9ff"/><stop offset="1" stop-color="#309ff6"/></linearGradient><linearGradient id="g4" x2="0" y2="1"><stop stop-color="#0671c5"/><stop offset="1" stop-color="#6ce5ff"/></linearGradient><linearGradient id="g5" x2="1" y2="0"><stop stop-color="#bdefff"/><stop offset="1" stop-color="#198fe4"/></linearGradient><linearGradient id="g6" x2="0" y2="1"><stop stop-color="#37bdff"/><stop offset="1" stop-color="#0257ac"/></linearGradient><linearGradient id="g7" x2="1" y2="1"><stop stop-color="#085eaf"/><stop offset="1" stop-color="#7ce2ff"/></linearGradient><linearGradient id="g8" x2="0" y2="0"><stop stop-color="#00a4ef"/><stop offset="1" stop-color="#003d90"/></linearGradient></defs>
-<path fill="url(#g0)" d="M237 25 C224 123 143 106 107 203 C83 269 139 335 215 284 C163 296 151 233 184 197 C221 156 274 132 237 25Z"/>
-<path fill="url(#g1)" d="M237 25 C267 149 160 131 146 231 C140 271 170 304 215 284 C166 296 149 237 184 197 C222 157 274 132 237 25Z"/>
-<path fill="url(#g2)" d="M180 258 Q184 238 197 226 C203 161 261 186 296 129 Q300 168 278 192 Q304 200 320 220 Q294 207 273 214 C373 222 372 334 309 385 C365 273 260 186 180 258Z"/>
-<path fill="url(#g3)" d="M180 258 C260 186 365 273 309 385 C353 298 252 192 180 258Z"/>
-<path fill="url(#g4)" d="M236 259 Q298 277 316 348 Q311 379 283 401 C288 314 266 291 236 259Z"/>
-<path fill="url(#g5)" d="M236 259 C291 303 283 365 283 370 Q260 445 154 395 C255 423 271 314 236 259Z"/>
-<path fill="url(#g6)" d="M234 278 Q261 344 213 386 Q188 396 157 388 Q222 359 234 278Z"/>
-<path fill="url(#g7)" d="M97 261 C100 352 217 362 234 278 C228 345 177 396 130 372 Q66 335 97 261Z"/>
-<path fill="url(#g8)" d="M119 288 Q165 318 215 284 Q191 331 143 321 Q125 310 119 288Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="557 408 790 1128">
+ <title>Феникс</title>
+ <path fill="#050505" stroke="#f8f8f8" stroke-width="5" stroke-linejoin="round" d="M614 1062C577 942 646 815 809 688C933 590 946 561 973 447C982 408 1009 414 1024 449C1072 563 1066 710 993 793L953 847C997 817 1037 815 1081 778L1139 713C1155 695 1177 705 1180 723C1188 785 1177 838 1146 883C1180 895 1246 937 1237 976C1344 1047 1363 1226 1290 1341C1257 1391 1216 1451 1181 1434C1140 1487 1115 1495 1102 1460C988 1581 733 1498 756 1440L759 1424C659 1401 612 1351 578 1266C554 1174 578 1065 614 1062Z"/>
+ <path fill="#f7f7f7" d="M999 446C953 661 784 652 661 881C600 994 628 1107 712 1175L679 1158C698 1271 868 1293 938 1146C793 1161 773 1037 837 932C895 856 1098 738 999 446Z"/>
+ <path fill="#f7f7f7" d="M844 1073C853 1020 888 1009 893 969C922 814 1042 871 1157 729C1161 807 1136 851 1111 896C1148 907 1204 941 1214 966Q1159 946 1107 952C1368 984 1354 1291 1194 1417C1249 1271 1209 1155 1108 1069C1018 994 929 1001 844 1073Z"/>
+ <path fill="#f7f7f7" d="M618 1085C625 1323 936 1353 989 1129C1038 1241 1013 1354 935 1420C909 1440 813 1443 781 1425Q822 1406 860 1376C680 1478 530 1238 618 1085Z"/>
+ <path fill="#f7f7f7" d="M999 1080C1142 1146 1192 1235 1209 1310C1217 1353 1166 1431 1124 1458Q1129 1389 1118 1343C1113 1498 915 1546 777 1449C1016 1499 1083 1277 999 1080Z"/>
 </svg>

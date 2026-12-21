@@ -36,7 +36,7 @@ const html = `<!doctype html><html lang="ru"><head>
 <meta property="og:description" content="${metadata.openGraph.description}">
 <meta property="og:image" content="${metadata.openGraph.images[0]}">
 <meta property="og:locale" content="ru_RU">
-<link rel="icon" href="./favicon.svg">
+<link rel="icon" href="./favicon.svg?v=mono1">
 <link rel="preload" href="./golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin="anonymous">
 <link rel="preload" href="./manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin="anonymous">
 <link rel="stylesheet" href="./style.css?v=${styleVersion}">
@@ -44,7 +44,7 @@ const html = `<!doctype html><html lang="ru"><head>
 </head><body><div id="root">${markup}</div></body></html>`;
 if(!html.includes("Оставить заявку")) throw Error("Unexpected output");
 fs.mkdirSync(out,{recursive:true});
-buildSync({entryPoints:[path.join(root,"scripts/phoenix.mjs")], bundle:true, minify:true, outfile:path.join(out,"phoenix.js")});
+buildSync({entryPoints:[path.join(root,"scripts/phoenix.mjs")], bundle:true, loader:{".svg":"text"}, minify:true, outfile:path.join(out,"phoenix.js")});
 fs.copyFileSync(path.join(root,"app/globals.css"),path.join(out,"style.css"));
 fs.writeFileSync(path.join(out,"app.js"),client);
 fs.writeFileSync(path.join(out,"index.html"),html);
