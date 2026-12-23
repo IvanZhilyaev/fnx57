@@ -255,7 +255,23 @@
   {
     "title": "Восстановление прозрачности оптики",
     "service": "lights",
-    "photos": [],
+    "photos": [
+      {
+        "image": "photos/optics/87076ada00272fbdbd01.webp",
+        "thumb": "thumbs/optics/87076ada00272fbdbd01.webp",
+        "desc": "Восстановление прозрачности оптики"
+      },
+      {
+        "image": "photos/optics/bc6905bca2f419961572.webp",
+        "thumb": "thumbs/optics/bc6905bca2f419961572.webp",
+        "desc": "Восстановление прозрачности оптики"
+      },
+      {
+        "image": "photos/optics/3ed6ac5e12a65d42a645.webp",
+        "thumb": "thumbs/optics/3ed6ac5e12a65d42a645.webp",
+        "desc": "Восстановление прозрачности оптики"
+      }
+    ],
     "id": "optics"
   },
   {
