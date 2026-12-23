@@ -43,8 +43,8 @@ const documents={
  ]},
  cookies:{name:"Политика использования cookie",sections:[
  ["Что такое cookie","Это небольшая запись в браузере. При посещении сайта браузер может отправлять её вместе с запросами к этому сайту."],
- ["Ваш выбор","При первом посещении мы спрашиваем, запомнить ли класс авто в калькуляторе. До ответа сайт не устанавливает cookie для калькулятора. Калькулятор и запись доступны при любом выборе."],
- ["Что сохраняется","Кнопка «Да» сохраняет в cookie fnx57_pref номер класса авто. При следующем визите калькулятор подставит этот класс. Кнопка «Нет» заменяет номер класса отметкой об отказе. Это позволяет не задавать вопрос при каждом визите. Имя, телефон, марка и модель в cookie не записываются."],
+ ["Ваш выбор","Сайт использует cookie для сохранения вашего решения и, с вашего разрешения, класса авто в калькуляторе. До ответа сайт не устанавливает cookie для калькулятора. Калькулятор и запись доступны при любом выборе."],
+ ["Что сохраняется","Кнопка «Принять» сохраняет в cookie fnx57_pref номер класса авто. При следующем визите калькулятор подставит этот класс. Кнопка «Отклонить» сохраняет только отметку об отказе, чтобы уведомление не появлялось при каждом визите. Имя, телефон и модель автомобиля в cookie не записываются."],
  ["Срок и изменение выбора","Настройка действует 180 дней с момента выбора или обновления сохранённого класса. Её можно изменить здесь в любое время. Если удалить cookie в браузере, вопрос появится снова. При блокировке cookie выбор может не сохраниться."],
  ["Сторонние сервисы","Мы не подключаем рекламные пиксели и счётчики аналитики. Фотографии и шрифты загружаются с этого сайта. Сторонние сайты, на которые ведут ссылки, применяют свои правила."]
  ]},
@@ -97,9 +97,9 @@ export function Notices({doc,show,close}:{doc:DocKey|null;show:ShowDoc;close:()=
    setVisible(false)
    if(ok&&doc==="cookies")close()
  }
- const choices=<div className="cookieChoices"><button onClick={()=>choose(false)}>{doc?"Не запоминать":"Нет"}</button><button onClick={()=>choose(true)}>{doc?"Запоминать класс":"Да"}</button></div>
+ const choices=<div className="cookieChoices"><button onClick={()=>choose(false)}>Отклонить</button><button onClick={()=>choose(true)}>Принять</button></div>
  return <>
-  {visible&&!doc&&<aside className="cookieBar" aria-label="Настройка cookie"><ShieldCheck size={21} aria-hidden="true"/><p>Запомнить класс<span> авто</span> в <button className="ink" onClick={()=>show("cookies")}>cookie</button>?</p>{choices}</aside>}
+  {visible&&!doc&&<aside className="cookieBar" aria-label="Настройка cookie"><ShieldCheck size={21} aria-hidden="true"/><p>Сайт использует <button className="ink" aria-label="Подробнее о cookie" onClick={()=>show("cookies")}>cookie</button></p>{choices}</aside>}
   {doc&&documents[doc]&&<dialog className="legalDialog" ref={ref} aria-labelledby="docTitle" onCancel={e=>{e.preventDefault();close()}} onClick={e=>{if(e.target===ref.current)close()}}>
    <div className="docTop"><span>Феникс · Орёл</span><button aria-label="Закрыть документ" className="circle" onClick={close}><X size={20}/></button></div>
    <div className="docBody"><h2 id="docTitle">{documents[doc].name}</h2>{!process.env.FNX_REG&&<p className="edition">Редакция {process.env.FNX_REV}</p>}
