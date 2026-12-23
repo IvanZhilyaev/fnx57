@@ -21,12 +21,23 @@ export function Projects({choose}:{choose:(i:number)=>void}){
   </div>
   <div className="gallery" ref={strip}>{albums.map(({id,photos,title},i)=><button key={title} aria-haspopup="dialog" onClick={()=>choose(i)}>
    <span className="frame"><img src={cover("album-"+id)} draggable={false} loading="lazy" width={720} height={660} alt=""/><Images size={23} aria-hidden="true"/></span>
-   <strong>{title}</strong>{countPhotos(photos.length)}
+   <strong>{title}</strong>{photos.length?countPhotos(photos.length):"Фото скоро появятся"}
   </button>)}</div>
  </section>
 }
 
 export function AlbumView({album,book}:{album:number;book:(i:number)=>void}){
+ const {photos,title,id,service}=albums[album]
+ if(!photos.length)return <div>
+  <img className="detailPhoto" src={cover("album-"+id)} alt=""/>
+  <div className="pad"><h2 id="modalName">{title}</h2><p>Фото работ скоро появятся.</p>
+   {service&&serviceIndex(service)>=0&&<button className="btn" onClick={()=>book(serviceIndex(service))}>Записаться</button>}
+  </div>
+ </div>
+ return <PhotoViewer album={album} book={book}/>
+}
+
+function PhotoViewer({album,book}:{album:number;book:(i:number)=>void}){
  const {photos,title,service}=albums[album]
  const [photo,select]=useState(0)
  const current=photos[photo]
