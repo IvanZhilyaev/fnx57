@@ -1,3 +1,4 @@
+import {readPreference,savePreference} from "./preferences"
 import {useEffect,useRef,useState} from "react"
 import {X,ShieldCheck} from "lucide-react"
 import {business,registration} from "../data/business"
@@ -19,6 +20,8 @@ const documents={
  ["Оператор",registration+" "+contacts],
  ["Цель и основание",purpose+" Основание — ваше отдельное согласие."],
  ["Доступ и хранение",storage],
+ ["Защита данных","Для передачи заявки используется HTTPS. Вход в кабинет требует личного логина и пароля. Сайт ограничивает частоту запросов и проверяет данные на сервере. Доступ к беседе ВКонтакте нужно предоставлять только сотрудникам, которые обрабатывают заявки."],
+ ["Настройки калькулятора","Вы можете разрешить запоминание класса автомобиля или отказаться. Настройка хранится в браузере 180 дней. Изменить её можно в разделе «Политика использования cookie». Выбор не влияет на возможность записи."],
  ["Технические данные","REG.RU обслуживает сайт и может регистрировать сетевые запросы, время, IP-адрес и сведения о браузере. Для ограничения частоты отправки сайт хранит код сетевого адреса до 10 минут. Аналитика и рекламные пиксели не подключены."],
  ["Передача данных",vkDelivery],
  ["Права посетителя",rights]
@@ -26,7 +29,7 @@ const documents={
  ["Оператор",registration+" "+contacts],
  ["Запись","Вы можете узнать стоимость услуги в калькуляторе и позвонить мастеру. Расчёт выполняется в браузере. На сайте нет формы для отправки контактов, рекламных пикселей и счётчиков аналитики."],
  ["Работа сайта","Для загрузки и защиты сайта сервер хостинга REG.RU получает технические данные запроса, включая IP-адрес, время обращения, адрес страницы и сведения о браузере. Не передавайте личные сведения в адресной строке."],
- ["Настройки","По кнопке «Запомнить» браузер сохраняет настройку уведомления на 180 дней. Отменить выбор можно в разделе о cookie. При переходе на Яндекс Карты и во ВКонтакте действуют правила этих сервисов."],
+ ["Настройки","Выбор для калькулятора можно изменить в разделе о cookie. При переходе на Яндекс Карты и во ВКонтакте действуют правила этих сервисов."],
  ["Обращения","Чтобы узнать об обработке данных, запросить уточнение, блокирование или удаление, обратитесь к оператору по указанным контактам. Вы вправе обратиться в Роскомнадзор или в суд."]
  ]:[
  ["Оператор",registration+" "+contacts],
@@ -40,8 +43,9 @@ const documents={
  ]},
  cookies:{name:"Политика использования cookie",sections:[
  ["Что такое cookie","Это небольшая запись в браузере. При посещении сайта браузер может отправлять её вместе с запросами к этому сайту."],
- ["Какой файл использует «Феникс»","Если вы выберете «Запомнить», сайт сохранит один файл fnx57_notice со значением 1 на 180 дней. Он скрывает повторное уведомление на этом устройстве. В нём нет телефона, сведений об автомобиле или уникального номера посетителя."],
- ["Как отказаться","Кнопка «Без cookie» скроет уведомление до перезагрузки и удалит ранее сохранённую настройку. Вы можете изменить выбор здесь или удалить данные сайта в браузере. Все функции доступны в обоих случаях."],
+ ["Ваш выбор","При первом посещении мы спрашиваем, запомнить ли класс авто в калькуляторе. До ответа сайт не устанавливает cookie для калькулятора. Калькулятор и запись доступны при любом выборе."],
+ ["Что сохраняется","Кнопка «Да» сохраняет в cookie fnx57_pref номер класса авто. При следующем визите калькулятор подставит этот класс. Кнопка «Нет» заменяет номер класса отметкой об отказе. Это позволяет не задавать вопрос при каждом визите. Имя, телефон, марка и модель в cookie не записываются."],
+ ["Срок и изменение выбора","Настройка действует 180 дней с момента выбора или обновления сохранённого класса. Её можно изменить здесь в любое время. Если удалить cookie в браузере, вопрос появится снова. При блокировке cookie выбор может не сохраниться."],
  ["Сторонние сервисы","Мы не подключаем рекламные пиксели и счётчики аналитики. Фотографии и шрифты загружаются с этого сайта. Сторонние сайты, на которые ведут ссылки, применяют свои правила."]
  ]},
  consent:process.env.FNX_BOOKING?{name:"Согласие на обработку персональных данных",sections:[
@@ -69,14 +73,16 @@ export type ShowDoc=(key:DocKey)=>void
 export function DocumentLinks({show}:{show:ShowDoc}){
  return <div className="wrap legalLinks">{(Object.keys(documents) as DocKey[]).filter(k=>documents[k]).map(k=><button key={k} onClick={()=>show(k)}>{documents[k]!.name}</button>)}</div>
 }
-function hasCookie(){
- try{return document.cookie.split(";").some(s=>s.trim()==="fnx57_notice=1")}catch{return false}
-}
 export function Notices({doc,show,close}:{doc:DocKey|null;show:ShowDoc;close:()=>void}){
  const ref=useRef<HTMLDialogElement>(null)
  const [visible,setVisible]=useState(false)
- const [saved,setSaved]=useState(false)
- useEffect(()=>{const found=hasCookie();setVisible(!found);setSaved(found)},[])
+ const [saved,setSaved]=useState<boolean|null>(null)
+ const [failed,setFailed]=useState(false)
+ useEffect(()=>{
+  const current=readPreference()
+  setVisible(current===null)
+  setSaved(current===null?null:current!=="off")
+ },[doc])
  useEffect(()=>{
    if(!doc||!ref.current)return
    const el=ref.current,prev=document.body.style.overflow
@@ -84,20 +90,23 @@ export function Notices({doc,show,close}:{doc:DocKey|null;show:ShowDoc;close:()=
    return ()=>{el.close();document.body.style.overflow=prev}
  },[doc])
  function choose(remember:boolean){
-   const path=location.pathname.slice(0,location.pathname.lastIndexOf("/")+1)
-   try{document.cookie="fnx57_notice=1; Path="+path+"; Max-Age="+(remember?15552000:0)+"; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"")}catch{}
-   setVisible(false);setSaved(hasCookie())
+   const selected=Number((document.getElementById("calcClass") as HTMLSelectElement)?.value??0)
+   const ok=savePreference(remember?selected:"off")
+   setFailed(!ok)
+   setSaved(ok?remember:null)
+   setVisible(false)
+   if(ok&&doc==="cookies")close()
  }
- const choices=<div className="cookieChoices"><button onClick={()=>choose(false)}>Без cookie</button><button onClick={()=>choose(true)}>Запомнить</button></div>
+ const choices=<div className="cookieChoices"><button onClick={()=>choose(false)}>{doc?"Не запоминать":"Нет"}</button><button onClick={()=>choose(true)}>{doc?"Запоминать класс":"Да"}</button></div>
  return <>
-  {visible&&<aside className="wrap cookieBar" aria-label="Настройка cookie"><ShieldCheck size={23}/><p>Запомнить, что вы видели это сообщение? Используем один <button className="ink" onClick={()=>show("cookies")}>файл cookie</button>. Без рекламы и аналитики.</p>{choices}</aside>}
+  {visible&&!doc&&<aside className="cookieBar" aria-label="Настройка cookie"><ShieldCheck size={21} aria-hidden="true"/><p>Запомнить класс<span> авто</span> в <button className="ink" onClick={()=>show("cookies")}>cookie</button>?</p>{choices}</aside>}
   {doc&&documents[doc]&&<dialog className="legalDialog" ref={ref} aria-labelledby="docTitle" onCancel={e=>{e.preventDefault();close()}} onClick={e=>{if(e.target===ref.current)close()}}>
    <div className="docTop"><span>Феникс · Орёл</span><button aria-label="Закрыть документ" className="circle" onClick={close}><X size={20}/></button></div>
-   <div className="docBody"><h2 id="docTitle">{documents[doc].name}</h2>{!process.env.FNX_REG&&<p className="edition">Редакция от 21 декабря 2026 г.</p>}
+   <div className="docBody"><h2 id="docTitle">{documents[doc].name}</h2>{!process.env.FNX_REG&&<p className="edition">Редакция {process.env.FNX_REV}</p>}
    {documents[doc].sections.map(([title,text])=><section key={title}><h3>{title}</h3><p>{text}</p></section>)}
    {doc==="details"&&<a className="ink" href="https://egrul.nalog.ru/" target="_blank" rel="noopener noreferrer">Проверить реквизиты в ЕГРИП</a>}
    {!process.env.FNX_REG&&doc==="privacy"&&<a className="ink" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noopener noreferrer">Какие данные собирает GitHub Pages</a>}
-   {doc==="cookies"&&<section><p role="status">{saved?"Уведомление скрыто на этом устройстве.":"Файл уведомления не сохранён."}</p>{choices}</section>}
+   {doc==="cookies"&&<section><p role="status">{failed?"Браузер не сохранил выбор. Проверьте настройки cookie.":saved===null?"Выбор пока не сделан.":saved?"Класс авто сохраняется.":"Класс авто не сохраняется."}</p>{choices}</section>}
    <section><h3>{business.name}</h3><p>«Феникс», г. Орёл, ул. Весёлая, 2Б<br/><a href={phone}>+7 (906) 660-66-65</a> · <a className="ink" href={vk} target="_blank" rel="noopener noreferrer">Написать в ВК</a></p></section>
    <button className="btn" onClick={close}>Вернуться</button></div>
   </dialog>}

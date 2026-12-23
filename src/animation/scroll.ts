@@ -9,7 +9,6 @@ export function useScrollLight(root:RefObject<HTMLDivElement|null>){
   const media=gsap.matchMedia()
   media.add("(prefers-reduced-motion: no-preference)",()=>{
    const select=gsap.utils.selector(root)
-   // The inline cookie notice can change the positions of all following sections.
    const resize=new ResizeObserver(()=>ScrollTrigger.refresh())
    if(root.current)resize.observe(root.current)
    gsap.to(select(".stage"),{scale:1.065,yPercent:5,transformOrigin:"70% 55%",ease:"none",

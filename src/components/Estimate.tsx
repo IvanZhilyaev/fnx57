@@ -1,4 +1,5 @@
-import {useState} from "react"
+import {useEffect,useState} from "react"
+import {readPreference,savePreference} from "./preferences"
 import {ArrowDownRight,Calculator,CalendarDays,ChevronDown} from "lucide-react"
 import {carClasses,services,estimate,consultation,classDetails} from "../data/content"
 
@@ -18,6 +19,10 @@ function Profile({category}:{category:number}){
 
 export function Estimate({book}:{book:(service:number,category:number)=>void}){
  const [category,setCategory]=useState(0)
+ useEffect(()=>{
+  const saved=readPreference()
+  if(typeof saved==="number")setCategory(saved)
+ },[])
  const [service,setService]=useState(0)
  const amount=estimate(services[service],category)
  return <section className="wrap estimate" aria-labelledby="calcHeading">
@@ -28,7 +33,11 @@ export function Estimate({book}:{book:(service:number,category:number)=>void}){
   <div className="estimateBody">
    <label className="estimateField withCar">
     <Profile category={category}/><span>Класс авто</span><b aria-hidden="true">{category+1} · {carClasses[category]}</b>
-    <select aria-label="Класс авто" id="calcClass" value={category} onChange={e=>setCategory(Number(e.target.value))}>
+    <select aria-label="Класс авто" id="calcClass" value={category} onChange={e=>{
+     const next=Number(e.target.value)
+     setCategory(next)
+     if(typeof readPreference()==="number")savePreference(next)
+    }}>
      {carClasses.map((name,i)=><option key={name} value={i}>{i+1} · {classDetails[i]}</option>)}
     </select><ChevronDown size={18} aria-hidden="true"/>
    </label>
