@@ -523,3 +523,21 @@ dialog.wide[open]{animation:albumIn .4s cubic-bezier(.15,.7,.25,1)}
 .preview .plain{gap:8px;min-height:44px;align-items:center;margin-top:8px}
 .preview .mailTo{display:block;overflow-wrap:anywhere;color:var(--blue)}
 @media(max-width:510px){.identity{flex-direction:column}.line{overflow-wrap:anywhere}.line span{max-width:102px}}
+
+.bookingPanel,.receipt{background:radial-gradient(ellipse at 0 0,#162b40,transparent 52%),#0e141d}
+.bookingPanel .stepLine{margin-right:48px;gap:8px;font-variant-numeric:tabular-nums}
+.bookingPanel .stepLine i{flex:1;max-width:72px;border-radius:4px}
+.bookingPanel .select select,.bookingPanel input:not([type=checkbox]){background-color:#0a1018;border:1px solid #354555;border-radius:9px}
+.bookingPanel :is(input,select):focus-visible{outline:2px solid #78c9ff;outline-offset:2px}
+.bookingPanel .carSummary{border-radius:11px;background:linear-gradient(115deg,#183048,#111b27);border-color:#35526e}
+.bookingPanel .formNav .btn,.receipt .btn{background:linear-gradient(110deg,#edf7ff,#aedbff);color:#091422;border-radius:9px}
+.bookingPanel [role=alert]:empty{display:none}
+.receipt .receiptKey{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:.08em;color:#93d4ff;margin:0 40px 18px 0}
+.receiptKey svg{margin:0}
+.receipt dl{background:#0b111a;border:1px solid #304155;padding:4px 18px;border-radius:12px;margin:22px 0 15px}
+.receipt dl div{display:grid;grid-template-columns:30% 1fr;gap:14px;padding:12px 0;font-size:.94rem}
+.receipt dl div+div{border-top:1px solid #24303e}
+.receipt dt{color:#a7bacd}
+.receipt dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere;user-select:text}
+.receipt .btn{width:100%}
+@media(max-width:520px){.receipt dl div{grid-template-columns:1fr;gap:3px;padding:9px 0}.receipt dd{text-align:left}.receipt dt{font-size:.8rem}.bookingPanel .formNav .btn{font-size:.9rem;white-space:normal}}
