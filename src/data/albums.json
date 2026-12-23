@@ -279,6 +279,11 @@
     "service": "color",
     "photos": [
       {
+        "image": "photos/color/71241b99c8e3ed72c628.webp",
+        "thumb": "thumbs/color/71241b99c8e3ed72c628.webp",
+        "desc": "Изменение цвета и графика с дизайном"
+      },
+      {
         "image": "photos/color/fd12d1732fe795bfce91.webp",
         "thumb": "thumbs/color/fd12d1732fe795bfce91.webp",
         "desc": "Изменение цвета и графика с дизайном"
