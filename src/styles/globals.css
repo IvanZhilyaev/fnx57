@@ -216,7 +216,9 @@ select{appearance:none;padding-right:38px;cursor:pointer}
  .priceLink{border:0;padding:10px 0;color:var(--blue);font-size:.91rem;gap:6px}.priceLink svg{width:17px}
  .services{grid-template-columns:minmax(0,1fr);gap:14px}.service{width:100%;min-width:0;aspect-ratio:1.73;border-radius:7px;padding:22px}
  .label strong{font-size:1.36rem}.note{font-size:.88rem}
- .gallery{margin-right:-5.85%;padding-right:6%}.gallery button{flex-basis:85%}.arrows{gap:7px}.circle{width:44px;height:44px}
+ .gallery{margin-inline:-5.85%;padding-inline:10%}
+ .gallery button{flex-basis:100%;min-width:0;scroll-snap-align:center}
+ .arrows{gap:7px}.circle{width:44px;height:44px}
  .aboutInner{grid-template-columns:1fr;padding-block:38px 20px}.phoenix{min-height:245px;margin-top:16px}.phoenix img{height:200px;width:140px}
  .contact h2{margin-bottom:25px}.contact>div>a,.contact>div>span{font-size:1.05rem}
  .contact .btn{padding-inline:11px;gap:7px}
