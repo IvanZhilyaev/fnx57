@@ -220,7 +220,7 @@ export default function Home(){
  }}
  onClick={()=>open("detail",i)}>
  <img loading="lazy" src={cover(item.image)} draggable={false} alt="" width={700} height={480}/>
- <i className="beam" aria-hidden="true"/><span className="label"><strong>{item.name}</strong><span>{item.price}</span></span><span className="circle"><ChevronRight size={19} aria-hidden/></span>
+ <i className="beam" aria-hidden="true"/><span className="label"><strong>{item.cardName??item.name}</strong>{item.cardName&&item.variants.length?<><span>Двигатель · {item.price}</span><span>Подвеска · {services.find(s=>s.id===item.variants[0])?.price}</span></>:<span>{item.price}</span>}</span><span className="circle"><ChevronRight size={19} aria-hidden/></span>
  </button>)}</div>
  <p className="note">Цена зависит от класса автомобиля. При сильном загрязнении возможна доплата по согласованию.</p>
  </section>

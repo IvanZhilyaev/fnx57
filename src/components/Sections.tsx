@@ -92,6 +92,16 @@ export function AlbumView({album,book}:{album:number;book:(i:number)=>void}){
 }
 
 export function Rates({item,detail}:{item:Service;detail:(i:number)=>void}){
+ if(item.cardName&&item.variants.length){
+  const rows=[item,...item.variants.map(id=>services[serviceIndex(id)])]
+  return <div className="washRates">
+   <table><caption>Стоимость по классам авто, ₽</caption>
+    <thead><tr><th>Мойка</th>{carClasses.map((name,i)=><th key={name} title={classDetails[i]}>{i+1} кл.</th>)}</tr></thead>
+    <tbody>{rows.map(s=><tr key={s.id}><th scope="row">{s.id==="engine"?"Двигатель":"Подвеска"}</th>{carClasses.map((name,i)=><td key={name}>{estimate(s,i).replace(/\s*₽$/,"")}</td>)}</tr>)}</tbody>
+   </table>
+   {rows.slice(1).map(s=><button key={s.id} className="line" onClick={()=>detail(serviceIndex(s.id))}>{s.name}<span>{s.price}</span><ChevronRight size={17}/></button>)}
+  </div>
+ }
  return <>{item.rates.some(n=>n!=null)&&<dl className="rates">
   {carClasses.map((name,i)=><div key={name}><dt><b>{i+1} класс</b>{classDetails[i]}</dt><dd>{estimate(item,i)}</dd></div>)}
  </dl>}
