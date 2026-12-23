@@ -43,6 +43,7 @@ if ($existing) {
 }
 $id=strtoupper(bin2hex(random_bytes(6)));
 query('INSERT INTO leads(id,created,fingerprint,details,consent,notify_at) VALUES (?,?,?,?,?,?)',
-      [$id,time(),$key,$payload,$catalog['version'],time()]);
+      [$id,time(),$key,sealData($payload,'lead/'.$id.'/'.$catalog['version']),$catalog['version'],time()]);
+auditEvent('received',$id);
 $db->exec('COMMIT');
 confirmed($id);

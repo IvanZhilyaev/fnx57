@@ -9,5 +9,8 @@ Thumbs.db
 .vscode/
 /release/
 fnx57-private/
+fnx57-keys/
+*.fnx
+*.key
 *.sqlite
 *.sqlite-*

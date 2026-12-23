@@ -34,7 +34,7 @@ if (reg) {
   if (booking) {
     const api = path.join(out,"api");
     fs.mkdirSync(api,{recursive:true});
-    for (const file of ["bootstrap.php","submit.php","team.php","worker.php","team.css"]) {
+    for (const file of ["bootstrap.php","vault.php","submit.php","team.php","worker.php","team.css"]) {
       fs.copyFileSync(path.join(root,"server",file),path.join(api,file));
     }
     const items = Object.fromEntries(services.map(({id,name,rates})=>[id,{name,rates}]));

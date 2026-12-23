@@ -41,10 +41,11 @@ def verify(site, host, code, booking=False):
     if booking:
         require("api/submit.php" in app and "Отправить заявку" in app, "Нет формы")
         require("fnx:booking-success" in app and "закрытую беседу сотрудников ВКонтакте" in app, "Проверьте форму и согласие")
-        require("api.vk.ru/method/messages.send" in (site / "api/worker.php").read_text(encoding="utf-8"), "Нет отправки в ВК")
+        worker = (site / "api/worker.php").read_text(encoding="utf-8")
+        require(all(s in worker for s in ["api.vk.ru/method/", "messages.send", "messages.delete"]), "Нет интеграции с ВК")
         for marker in ["api.telegram.org", "telegram-test", "vk_token", "access_token", "vk1.a."]:
             require(marker not in html + app, "Служебное значение в публичной части: " + marker)
-        require(set(p.name for p in (site / "api").iterdir()) == {"submit.php","team.php","worker.php","bootstrap.php","catalog.json","team.css"}, "Проверьте комплект API")
+        require(set(p.name for p in (site / "api").iterdir()) == {"submit.php","team.php","worker.php","bootstrap.php","vault.php","catalog.json","team.css"}, "Проверьте комплект API")
     else:
         require("Запись по телефону" in app, "Нет записи по телефону")
     for marker in ["github.io", "pages.dev", "GitHub Pages", "mail-config.json", "Оставить заявку",
@@ -91,7 +92,9 @@ def build(host="", code="", check=False, booking=False):
                 private = OUT / "fnx57-private"
                 private.mkdir(exist_ok=True)
                 require(private.resolve()==private, "Проверьте путь fnx57-private")
-                (private / "provision.php").write_bytes((ROOT / "scripts/provision.php").read_bytes())
+                for script in ["provision.php","maintenance.php"]:
+                    (private / script).write_bytes((ROOT / "scripts" / script).read_bytes())
+                (private / "vault.php").write_bytes((ROOT / "server/vault.php").read_bytes())
             print(dest)
             print("SHA256:", hashlib.sha256(dest.read_bytes()).hexdigest())
             print("Публичная версия для https://" + host + "/" if host else "Предпросмотр. Индексация отключена.")

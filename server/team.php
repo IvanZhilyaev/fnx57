@@ -31,23 +31,25 @@ if ($method==='POST') {
         limit('login:'.$_SERVER['REMOTE_ADDR'],8,900);
         $login=$_POST['login']??'';
         $password=$_POST['password']??'';
-        if (!is_string($login)||!is_string($password)) reject(400);
+        if (!is_string($login)||!is_string($password)||strlen($password)>72) reject(400);
         $valid=password_verify($password,$config['users'][$login]??current($config['users']));
         if ($valid && isset($config['users'][$login])) {
+            auditEvent('login','',$login);
             session_regenerate_id(true);
             $_SESSION=['user'=>$login,'active'=>time(),'credential'=>hash('sha256',$config['users'][$login]),
                        'csrf'=>bin2hex(random_bytes(24))];
             redirectTeam();
         }
+        auditEvent('login_failed');
         $error='Проверьте логин и пароль.';
     } else {
         if (!$user) reject(403);
         $id=$_POST['id']??'';
         if (!is_string($id)) reject(400);
         if ($action==='take') {
-            query("UPDATE leads SET status='work',operator=?,notify_at=NULL WHERE id=? AND status='new'",[$user,$id]);
+            if (query("UPDATE leads SET status='work',operator=?,notify_at=NULL WHERE id=? AND status='new'",[$user,$id])->rowCount()) auditEvent('take',$id,$user);
         } elseif ($action==='delete') {
-            query("DELETE FROM leads WHERE id=? AND operator=?",[$id,$user]);
+            removeLead($id,$user,'deleted');
         } else reject(400);
         redirectTeam();
     }
@@ -66,11 +68,15 @@ $csrf='<input type="hidden" name="csrf" value="'.h($_SESSION['csrf']).'">';
 <p role="alert"><?=h($error)?></p><button name="action" value="login">Войти</button></form>
 <?php else:
 $work=($_GET['view']??'')==='work';
+auditEvent($work?'view_work':'view_new','',$user);
 $rows=query('SELECT * FROM leads WHERE status=? ORDER BY created DESC',[$work?'work':'new']);
 ?>
 <h1>Заявки</h1><nav><a href="?view=new">Новые</a><a href="?view=work">В работе</a></nav>
+<?php $pending=query('SELECT ref FROM vk_cleanup WHERE attempts>0 OR due<? ORDER BY due',[time()-600])->fetchAll(PDO::FETCH_COLUMN); if($pending): ?>
+<p role="alert">Проверьте удаление сообщений в беседе ВК по номерам заявок. Нет подтверждения для № <?=h(implode(', № ',$pending))?>.</p>
+<?php endif ?>
 <h2><?=$work?'В работе':'Новые обращения'?></h2>
-<?php $empty=true; foreach($rows as $row): $empty=false; $d=json_decode($row['details'],true); ?>
+<?php $empty=true; foreach($rows as $row): $empty=false; $d=leadData($row); ?>
 <article><small>№ <?=h($row['id'])?> · <?=gmdate('d.m.Y H:i',$row['created']+10800)?> МСК</small>
 <?php if(!$work): ?><p><?= $row['notify_at']===null?'ВК принял сообщение':($row['attempts']?'ВК недоступен · повтор запланирован':'В очереди на отправку в ВК') ?></p><?php endif ?>
 <h2><?=h($d['service'])?></h2><p><?=h($d['car'])?></p><p><?=h($d['category'])?> · <?=h($d['price'])?></p>
@@ -79,7 +85,7 @@ $rows=query('SELECT * FROM leads WHERE status=? ORDER BY created DESC',[$work?'w
 <?php if(!$work): ?><button name="action" value="take">Взять в работу</button>
 <?php else: ?><small>Ответственный · <?=h($row['operator'])?></small>
 <?php if($row['operator']===$user): ?><details><summary>Завершить обработку</summary>
-<p>Если заявка попала в беседу ВК, удалите сообщение отдельно.</p>
+<p>Бот запросит удаление сообщения из ВК при следующем запуске. Проверьте результат в беседе.</p>
 <button name="action" value="delete">Завершить и удалить из кабинета</button></details><?php endif; endif ?>
 </form></article><?php endforeach; if($empty): ?><p>Здесь пока нет заявок.</p><?php endif; endif ?>
 </main></body></html>

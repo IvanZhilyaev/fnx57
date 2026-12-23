@@ -46,7 +46,25 @@ if (!$cli) {
     if (!empty($_SERVER['QUERY_STRING']) && basename($_SERVER['SCRIPT_NAME'])!=='team.php') reject(400);
     if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 4096) reject(413);
 }
+define('FNX_INTERNAL',true);
+require __DIR__.'/vault.php';
+$vaultKey=loadKey($private);
+if (openData($config['key_check']??'','settings')!=='fnx57') reject(503);
+if (is_link($private.'/bookings.sqlite') || (is_file($private.'/backup.fnx') && !@filesize($private.'/bookings.sqlite'))) reject(503);
 $db = new PDO('sqlite:'.$private.'/bookings.sqlite',null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
+$db->exec('PRAGMA busy_timeout=4000; PRAGMA temp_store=MEMORY');
+if ($db->query('PRAGMA journal_mode')->fetchColumn()!=='delete') reject(503);
+if ((int)$db->query('PRAGMA user_version')->fetchColumn()!==1) {
+    $db->exec('BEGIN IMMEDIATE');
+    if ($db->query("SELECT count(*) FROM sqlite_master WHERE type='table'")->fetchColumn()
+        && (int)$db->query('PRAGMA user_version')->fetchColumn()!==1) reject(503);
+    $db->exec('CREATE TABLE IF NOT EXISTS vault(check_value TEXT NOT NULL)');
+    if (!$db->query('SELECT count(*) FROM vault')->fetchColumn()) {
+        $db->prepare('INSERT INTO vault VALUES (?)')->execute([sealData('fnx57','database')]);
+    }
+    $db->exec('PRAGMA user_version=1; COMMIT');
+}
+if (openData((string)$db->query('SELECT check_value FROM vault')->fetchColumn(),'database')!=='fnx57') reject(503);
 $db->exec('PRAGMA busy_timeout=4000; PRAGMA secure_delete=ON;
 CREATE TABLE IF NOT EXISTS leads (
  id TEXT PRIMARY KEY, created INTEGER NOT NULL, fingerprint TEXT NOT NULL, details TEXT NOT NULL,
@@ -54,6 +72,9 @@ CREATE TABLE IF NOT EXISTS leads (
  attempts INTEGER DEFAULT 0, notify_at INTEGER
 );
 CREATE INDEX IF NOT EXISTS age ON leads(created);
+CREATE TABLE IF NOT EXISTS events (at INTEGER NOT NULL,kind TEXT NOT NULL,ref TEXT NOT NULL,actor TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS event_age ON events(at);
+CREATE TABLE IF NOT EXISTS vk_cleanup (ref TEXT PRIMARY KEY,peer INTEGER NOT NULL,message INTEGER NOT NULL,due INTEGER NOT NULL,attempts INTEGER DEFAULT 0);
 CREATE TABLE IF NOT EXISTS limits (id TEXT PRIMARY KEY, hits INTEGER NOT NULL, expires INTEGER NOT NULL);
 ');
 function query(string $sql, array $params=[]): PDOStatement {
@@ -62,7 +83,11 @@ function query(string $sql, array $params=[]): PDOStatement {
     $q->execute($params);
     return $q;
 }
-query('DELETE FROM leads WHERE created <= ?', [time()-30*86400]);
+foreach (query('SELECT id FROM leads WHERE created <= ?', [time()-30*86400])->fetchAll(PDO::FETCH_COLUMN) as $expired) {
+    removeLead($expired,'system','expired');
+}
+query("DELETE FROM events WHERE at < CASE WHEN kind IN ('expired','deleted','vk_removed') THEN ? ELSE ? END",
+      [strtotime('-3 years'),time()-30*86400]);
 query('DELETE FROM limits WHERE expires <= ?', [time()]);
 function limit(string $bucket, int $max, int $seconds): void {
     global $config;
