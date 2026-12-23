@@ -214,7 +214,7 @@ select{appearance:none;padding-right:38px;cursor:pointer}
  .rating{font-size:.88rem;gap:8px}.rating strong{font-size:1.1rem}.rating b{width:23px;height:23px;line-height:23px;font-size:17px}
  .section,#services{padding:38px 0}h2{font-size:clamp(1.54rem,6.7vw,2.15rem)}.row{gap:9px;margin-bottom:21px}
  .priceLink{border:0;padding:10px 0;color:var(--blue);font-size:.91rem;gap:6px}.priceLink svg{width:17px}
- .services{grid-template-columns:1fr;gap:14px}.service{aspect-ratio:1.73;border-radius:7px;padding:22px}
+ .services{grid-template-columns:minmax(0,1fr);gap:14px}.service{width:100%;min-width:0;aspect-ratio:1.73;border-radius:7px;padding:22px}
  .label strong{font-size:1.36rem}.note{font-size:.88rem}
  .gallery{margin-right:-5.85%;padding-right:6%}.gallery button{flex-basis:85%}.arrows{gap:7px}.circle{width:44px;height:44px}
  .aboutInner{grid-template-columns:1fr;padding-block:38px 20px}.phoenix{min-height:245px;margin-top:16px}.phoenix img{height:200px;width:140px}
@@ -547,4 +547,4 @@ dialog.wide[open]{animation:albumIn .4s cubic-bezier(.15,.7,.25,1)}
 .receipt dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere;user-select:text}
 .receipt .btn{width:100%}
 @media(max-width:520px){.receipt dl div{grid-template-columns:1fr;gap:3px;padding:9px 0}.receipt dd{text-align:left}.receipt dt{font-size:.8rem}.bookingPanel .formNav .btn{font-size:.9rem;white-space:normal}}
-@media(max-width:480px){.service:has(.label>span+span){min-height:235px}.service:has(.label>span+span) .label strong{font-size:clamp(1.13rem,5.25vw,1.36rem)}}
+@media(max-width:480px){.service:has(.label>span+span){aspect-ratio:auto;min-height:max(235px,52vw)}.service:has(.label>span+span) .label strong{font-size:clamp(1.13rem,5.25vw,1.36rem)}}
