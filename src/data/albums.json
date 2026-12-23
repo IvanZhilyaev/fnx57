@@ -257,5 +257,11 @@
     "service": "lights",
     "photos": [],
     "id": "optics"
+  },
+  {
+    "title": "Изменение цвета и графика с дизайном",
+    "service": "color",
+    "photos": [],
+    "id": "color"
   }
 ]
