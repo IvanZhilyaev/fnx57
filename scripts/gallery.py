@@ -110,7 +110,7 @@ def publish(album_id, items):
                 f.write(data)
         (ROOT / CATALOG).write_bytes((json.dumps(albums, ensure_ascii=False, indent=2) + "\n").encode())
         run("node", "scripts/build.cjs")
-        run("node", "tests/site.cjs")
+        run("node", "scripts/checks/site.cjs")
         if run("git", "diff", "--name-only", "--", "docs/style.css", "docs/phoenix.js"):
             raise RuntimeError("Сборка изменила посторонние файлы. Проверьте версию Node.js и зависимости.")
         run("git", "add", "--", *paths)

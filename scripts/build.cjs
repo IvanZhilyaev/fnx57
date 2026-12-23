@@ -15,7 +15,7 @@ const build = (platform, contents) => buildSync({
   stdin: { contents, loader:"tsx", resolveDir:root },
   absWorkingDir:root, bundle:true, write:false, jsx:"automatic",
   tsconfigRaw:{compilerOptions:{jsx:"react-jsx"}},
-  define:{"process.env.NODE_ENV":'"production"', "process.env.FNX_REG":String(reg), "process.env.FNX_BOOKING":String(booking),"process.env.FNX_REV":JSON.stringify(rev)},
+  define:{"process.env.NODE_ENV":'"production"', "process.env.FNX_REG":String(reg), "process.env.FNX_BOOKING":String(booking),"process.env.FNX_REV":JSON.stringify(rev), "process.env.FNX_TELEGRAM_PREVIEW":String(!reg && process.env.FNX_TELEGRAM_PREVIEW === "1")},
   platform, format:platform==="browser"?"iife":"cjs", minify:true, charset:reg?"utf8":"ascii",
   loader:{".css":"empty"}, target:"es2020"
 }).outputFiles[0].text;

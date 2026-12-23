@@ -103,7 +103,7 @@ def main():
         parser.error("Нужны --domain и только значение content из метатега Вебмастера.")
     OUT.mkdir(exist_ok=True)
     require(OUT.resolve() == OUT, "Используйте обычную папку release")
-    subprocess.run(["node", "tests/site.cjs"], cwd=ROOT, check=True)
+    subprocess.run(["node", "scripts/checks/site.cjs"], cwd=ROOT, check=True)
     if args.check:
         build(check=True)
         build("center.example", "0123456789abcdef", check=True)

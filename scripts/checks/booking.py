@@ -12,7 +12,7 @@ import tempfile
 import time
 
 php = sys.argv[1] if len(sys.argv)>1 else 'php'
-root=Path(__file__).resolve().parents[1]
+root=Path(__file__).resolve().parents[2]
 out=root/'release'
 out.mkdir(exist_ok=True)
 with tempfile.TemporaryDirectory(dir=out) as tmp:

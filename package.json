@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build.cjs",
-    "test": "node tests/site.cjs",
+    "test": "node scripts/checks/site.cjs",
     "reg": "python -B scripts/reg.py",
     "test:reg": "python -B scripts/reg.py --check"
   },

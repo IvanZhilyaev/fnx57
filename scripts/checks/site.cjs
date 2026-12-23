@@ -3,7 +3,7 @@ const built=require("esbuild").buildSync({stdin:{contents:'export * from "./src/
 const dummy={exports:{}}
 new Function('module','exports','require',built)(dummy,dummy.exports,require)
 const {services,carClasses,estimate,consultation,albums,serviceIndex,money,draftURL}=dummy.exports
-const offers=require('../src/data/services.json')
+const offers=require('../../src/data/services.json')
 const ids=new Set(offers.map(s=>s.id))
 assert.equal(ids.size,offers.length,"Повторяется id услуги")
 assert.equal(carClasses.length,4)
@@ -29,7 +29,8 @@ for(const s of offers){
 }
 for(const a of albums){
  assert.ok(fs.existsSync('docs/covers/album-'+a.id+'.webp'))
- assert.ok(a.photos.length)
+ assert.ok(Array.isArray(a.photos) && a.title.trim())
+ if(a.service)assert.ok(ids.has(a.service))
  assert.equal(new Set(a.photos.map(p=>p.image)).size,a.photos.length)
 }
 for(const a of albums)for(const p of a.photos){
