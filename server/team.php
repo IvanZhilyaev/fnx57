@@ -72,12 +72,14 @@ $rows=query('SELECT * FROM leads WHERE status=? ORDER BY created DESC',[$work?'w
 <h2><?=$work?'В работе':'Новые обращения'?></h2>
 <?php $empty=true; foreach($rows as $row): $empty=false; $d=json_decode($row['details'],true); ?>
 <article><small>№ <?=h($row['id'])?> · <?=gmdate('d.m.Y H:i',$row['created']+10800)?> МСК</small>
+<?php if(!$work): ?><p><?= $row['notify_at']===null?'ВК принял сообщение':($row['attempts']?'ВК недоступен · повтор запланирован':'В очереди на отправку в ВК') ?></p><?php endif ?>
 <h2><?=h($d['service'])?></h2><p><?=h($d['car'])?></p><p><?=h($d['category'])?> · <?=h($d['price'])?></p>
 <p><?=h($d['name'])?> · <a href="tel:<?=h($d['phone'])?>"><?=h($d['phone'])?></a></p>
 <form method="post"><?=$csrf?><input type="hidden" name="id" value="<?=h($row['id'])?>">
 <?php if(!$work): ?><button name="action" value="take">Взять в работу</button>
 <?php else: ?><small>Ответственный · <?=h($row['operator'])?></small>
 <?php if($row['operator']===$user): ?><details><summary>Завершить обработку</summary>
-<button name="action" value="delete">Завершить и удалить данные</button></details><?php endif; endif ?>
+<p>Если заявка попала в беседу ВК, удалите сообщение отдельно.</p>
+<button name="action" value="delete">Завершить и удалить из кабинета</button></details><?php endif; endif ?>
 </form></article><?php endforeach; if($empty): ?><p>Здесь пока нет заявок.</p><?php endif; endif ?>
 </main></body></html>

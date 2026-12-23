@@ -87,6 +87,7 @@ export function Request({selected,category,close,show}:{selected:number;category
      body:JSON.stringify({client:name.trim(),phone:tel.trim(),car,service:item?.id??"consult",
       category:item?carClass??null:null,agree:fields.get("agree")==="on",website:fields.get("website"),version:process.env.FNX_REV})
     })
+    if(response.status===503){setError("Онлайн-запись временно недоступна. Позвоните в центр по номеру выше.");return}
     if(response.status===429){setError("Слишком много попыток. Попробуйте позже или позвоните нам.");return}
     if(response.status===409){setError("Условия обновились. Обновите страницу перед отправкой.");return}
     if(response.status===422){setError("Проверьте имя, телефон, автомобиль и согласие.");return}
@@ -94,6 +95,7 @@ export function Request({selected,category,close,show}:{selected:number;category
     const result=await response.json()
     if(result.ok!==true||!/^[A-F0-9]{12}$/.test(result.id))throw Error()
     setTicket(result.id)
+    window.dispatchEvent(new Event("fnx:booking-success"))
    }catch{setError("Приём заявки не подтверждён. Позвоните в центр или повторите попытку. Одинаковые заявки в течение пяти минут объединяются.");return}
    finally{clearTimeout(timer);sending.current=false;setPending(false)}
   }
@@ -151,7 +153,7 @@ export function Request({selected,category,close,show}:{selected:number;category
     <label>Телефон<input type="tel" inputMode="tel" name="phone" maxLength={22} value={tel} onChange={e=>setTel(e.target.value)} placeholder="+7 900 000-00-00" required readOnly={pending}/></label>
    </div>
    {process.env.FNX_BOOKING&&<input type="text" name="website" tabIndex={-1} autoComplete="off" hidden style={{display:"none"}}/>}
-   <div className="consent"><input type="checkbox" name="agree" disabled={pending} required id="agree"/><div><label htmlFor="agree">{process.env.FNX_BOOKING?"Даю согласие на обработку персональных данных для ответа на заявку и обратного звонка.":"Даю согласие на проверку введённых данных в браузере."}</label>
+   <div className="consent"><input type="checkbox" name="agree" disabled={pending} required id="agree"/><div><label htmlFor="agree">{process.env.FNX_BOOKING?"Соглашаюсь на обработку персональных данных и передачу заявки в закрытую беседу сотрудников ВКонтакте для обратного звонка.":"Даю согласие на проверку введённых данных в браузере."}</label>
    <button className="ink" type="button" onClick={()=>show("consent")}>Текст согласия</button><button type="button" className="ink" onClick={()=>show("privacy")}>Политика конфиденциальности</button></div></div>
   </>}
   <span role="alert">{error}</span>

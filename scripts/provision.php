@@ -25,7 +25,7 @@ if (!isset($config['origin'])) {
     $config['origin']='https://'.$host;
 }
 do {
-    $action=ask("Действие (user, remove, bot, enable, disable, save, cancel):");
+    $action=ask("Действие (user, remove, vk, enable, disable, save, cancel):");
     if ($action==='cancel') exit;
     if ($action==='user' || $action==='remove') {
         $login=ask("Логин сотрудника:");
@@ -37,17 +37,23 @@ do {
             $config['users'][$login]=password_hash($password,PASSWORD_DEFAULT);
         }
     }
-    if ($action==='bot') {
-        $token=ask("Токен:",true);
-        $chat=ask("ID согласованного чата:");
-        if (!preg_match('/^\d+:[a-zA-Z0-9_-]{20,}$/D',$token) || !preg_match('/^-?[0-9]+$/D',$chat)) exit(1);
-        $config['chat']=$chat;
-        $config['token']=$token;
+    if ($action==='vk') {
+        $token=ask("Ключ сообщества ВК с правом сообщений:",true);
+        $peer=ask("peer_id закрытой беседы для сообщества:");
+        if (!preg_match('/^[!-~]{20,1024}$/D',$token) || !preg_match('/^\d{10}$/D',$peer) || (int)$peer<=2000000000 || (int)$peer>2147483647) exit("Проверьте ключ и peer_id.\n");
+        unset($config['chat'],$config['token']);
+        $config['vk_token']=$token;
+        $config['vk_peer_id']=(int)$peer;
+        $config['approved']=false;
+        $configured=true;
     }
     if ($action==='disable') $config['approved']=false;
-    if ($action==='enable') $config['approved']=ask("Размещение, обработка данных и документы согласованы? Введите ДА:")==='ДА';
+    if ($action==='enable') {
+        if (!empty($configured)) {echo "Сохраните настройки и проверьте беседу через worker.php --test.\n";continue;}
+        $config['approved']=ask("Тест получен в нужной беседе, состав участников и передача данных в ВК согласованы? Введите ДА:")==='ДА';
+    }
 } while ($action!=='save');
-if (!$config['users'] || empty($config['token'])) exit("Нужны сотрудник и бот.\n");
+if (!$config['users'] || empty($config['vk_token']) || empty($config['vk_peer_id'])) exit("Нужны сотрудник и настройки ВК.\n");
 $tmp=tempnam($dir,'config-');
 if (!file_put_contents($tmp,json_encode($config,JSON_THROW_ON_ERROR),LOCK_EX) || !rename($tmp,$file)) exit(1);
 echo $config['approved']?"Доступ включён.\n":"Доступ выключен.\n";

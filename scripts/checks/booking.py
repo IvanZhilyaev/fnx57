@@ -34,7 +34,7 @@ with tempfile.TemporaryDirectory(dir=out) as tmp:
     origin='http://'+addr
     pw=secrets.token_urlsafe(20)
     password_hash=subprocess.check_output([php,'-r','echo password_hash(stream_get_contents(STDIN),PASSWORD_DEFAULT);'],input=pw.encode()).decode()
-    config={'origin':origin,'users':{'tester':password_hash},'secret':secrets.token_hex(32),'mock':True,'chat':'0'}
+    config={'origin':origin,'users':{'tester':password_hash},'secret':secrets.token_hex(32),'mock':True,'vk_peer_id':2000000001}
     config_file=private/'config.json'
     version=json.loads((public/'api/catalog.json').read_text(encoding="utf-8"))['version']
     data={'client':'Тест','phone':'+7 000 000-00-00','car':'RAM 1500 · 2022 г.','category':3,
@@ -89,13 +89,15 @@ with tempfile.TemporaryDirectory(dir=out) as tmp:
             assert worker()==0 and worker()==0
             records=[json.loads(line) for line in (private/'outbox.jsonl').read_text().splitlines()]
             assert len(records)==2
-            for method,msg in records:
-                assert method=='sendMessage' and msg['protect_content']
-                buttons=msg['reply_markup']['inline_keyboard']
-                assert buttons[0][0]['url']==origin+'/api/team.php?view=new'
-                assert buttons[1][0]['url']==origin+'/api/team.php?view=work'
-                assert not any(v in str(msg) for v in ['Тест','000000','RAM','плёнк',ticket['id'],'28000'])
-            print("Validation, consent, deduplication, quote, queue, retry and privacy OK")
+            assert records[0]==records[1]
+            for msg in records:
+                assert msg['peer_id']==2000000001 and 0<msg['random_id']<2147483647
+                assert 'access_token' not in msg
+                assert all(v in msg['message'] for v in ['Тест','+70000000000','RAM','плёнк',ticket['id'],'28000',origin+'/api/team.php?view=new'])
+            assert subprocess.run([php,str(public/'api/worker.php'),'--test'],capture_output=True).returncode==0
+            test=json.loads((private/'outbox.jsonl').read_text().splitlines()[-1])
+            assert 'Проверка связи' in test['message'] and 'RAM' not in test['message']
+            print("Validation, consent, deduplication, quote, VK queue, retry and test message OK")
             team='/api/team.php'
             page,session=request(200,team)
             assert 'RAM' not in page

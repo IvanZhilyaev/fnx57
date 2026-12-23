@@ -26,12 +26,16 @@ set_exception_handler(static function(Throwable $e): void {
 
 if (!$cli && realpath($_SERVER['SCRIPT_FILENAME'] ?? '')===__FILE__) reject(404);
 $private = realpath(dirname(__DIR__,2).'/fnx57-private');
-if (!$private || (!$cli && !empty($_SERVER['DOCUMENT_ROOT']) && str_starts_with($private.DIRECTORY_SEPARATOR,realpath($_SERVER['DOCUMENT_ROOT']).DIRECTORY_SEPARATOR)) || !is_readable($private.'/config.json')) reject(503);
-$config = json_decode(file_get_contents($private.'/config.json'), true, 16, JSON_THROW_ON_ERROR);
+if (!$private || (!$cli && !empty($_SERVER['DOCUMENT_ROOT']) && str_starts_with($private.DIRECTORY_SEPARATOR,realpath($_SERVER['DOCUMENT_ROOT']).DIRECTORY_SEPARATOR))) reject(503);
+$settings = @file_get_contents($private.'/config.json');
+if ($settings===false) reject(503);
+$config = json_decode($settings, true, 16, JSON_THROW_ON_ERROR);
+unset($settings);
 $origin = $config['origin'] ?? '';
 $local = preg_match('~^http://127\.0\.0\.1:[0-9]{4,5}$~D',$origin) && in_array(PHP_SAPI,['cli-server','cli'],true);
-if (!$local && (!preg_match('~^https://[a-z0-9.-]+$~D',$origin) || ($config['approved'] ?? false)!==true)) reject(503);
-if (!$local && (empty($config['token']) || empty($config['chat']))) reject(503);
+$testOnly=$cli && ($argv[1]??'')==='--test';
+if (!$local && (!preg_match('~^https://[a-z0-9.-]+$~D',$origin) || (!$testOnly && ($config['approved'] ?? false)!==true))) reject(503);
+if (!$local && (empty($config['vk_token']) || (int)($config['vk_peer_id']??0)<=2000000000)) reject(503);
 if (empty($config['users']) || empty($config['secret']) || strlen($config['secret']) < 32) reject(503);
 if (!$cli) {
     $method = $_SERVER['REQUEST_METHOD'];
