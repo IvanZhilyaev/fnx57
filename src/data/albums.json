@@ -82,12 +82,6 @@
         "thumb": "thumbs/polish/edge.webp"
       },
       {
-        "image": "photos/polish/headlights.svg",
-        "desc": "Toyota · Фара до и после полировки",
-        "service": "lights",
-        "thumb": "thumbs/polish/headlights.webp"
-      },
-      {
         "image": "photos/polish/hood.webp",
         "desc": "Машинная полировка капота",
         "thumb": "thumbs/polish/hood.webp"
@@ -251,28 +245,6 @@
       }
     ],
     "id": "body"
-  },
-  {
-    "title": "Восстановление прозрачности оптики",
-    "service": "lights",
-    "photos": [
-      {
-        "image": "photos/optics/87076ada00272fbdbd01.webp",
-        "thumb": "thumbs/optics/87076ada00272fbdbd01.webp",
-        "desc": "Восстановление прозрачности оптики"
-      },
-      {
-        "image": "photos/optics/bc6905bca2f419961572.webp",
-        "thumb": "thumbs/optics/bc6905bca2f419961572.webp",
-        "desc": "Восстановление прозрачности оптики"
-      },
-      {
-        "image": "photos/optics/3ed6ac5e12a65d42a645.webp",
-        "thumb": "thumbs/optics/3ed6ac5e12a65d42a645.webp",
-        "desc": "Восстановление прозрачности оптики"
-      }
-    ],
-    "id": "optics"
   },
   {
     "title": "Изменение цвета и графика с дизайном",
